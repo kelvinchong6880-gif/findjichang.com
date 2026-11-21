@@ -21,7 +21,7 @@
 | 8 | [飞V](https://www.findjichang.com/jichang/flyv/) | ¥25 · 150GB | ¥99 · 每月65GB | ¥8.3 | — |
 | 9 | [光速云](https://www.findjichang.com/jichang/guangsu/) | ¥23 · 148GB | ¥99 · 每月59GB | ¥8.3 | — |
 | 10 | [星岛梦](https://www.findjichang.com/jichang/xingdaomeng/) | ¥25 · 150GB | ¥96 · 每月60GB | ¥8 | — |
-| 11 | [无忧](https://www.findjichang.com/jichang/wuyou/) | ¥19 · 100GB | ¥79 · 每月40GB | ¥6.6 | `wuyou` |
+| 11 | [无忧](https://www.findjichang.com/jichang/wuyou/) | ¥25 · 160GB | ¥79 · 每月50GB | ¥6.6 | `wuyou` |
 | 12 | [一翻云](https://www.findjichang.com/jichang/yifan/) | ¥20 · 150GB | ¥98 · 每月60GB | ¥8.2 | — |
 
 完整 38 家排名见 **[机场排行榜](https://www.findjichang.com/ranking/)**。

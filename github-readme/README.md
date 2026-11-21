@@ -15,7 +15,7 @@
 | 2 | [微风](https://www.findjichang.com/jichang/weifeng/) | ¥27 · 200GB | ¥137 · 每月100GB | ¥11.4 | `weifeng90` | [官网](https://www.findjichang.com/go/weifeng/?from=/github/) |
 | 3 | [飞猫云](https://www.findjichang.com/jichang/feimao-yun/) | ¥25 · 150GB | ¥84 · 每月50GB | ¥7 | `flycat888` | [官网](https://www.findjichang.com/go/feimao-yun/?from=/github/) |
 | 4 | [Firefly](https://www.findjichang.com/jichang/firefly/) | ¥25 · 150GB | ¥96 · 每月60GB | ¥8 | `firefly` | [官网](https://www.findjichang.com/go/firefly/?from=/github/) |
-| 5 | [无忧](https://www.findjichang.com/jichang/wuyou/) | ¥19 · 100GB | ¥79 · 每月40GB | ¥6.6 | `wuyou` | [官网](https://www.findjichang.com/go/wuyou/?from=/github/) |
+| 5 | [无忧](https://www.findjichang.com/jichang/wuyou/) | ¥25 · 160GB | ¥79 · 每月50GB | ¥6.6 | `wuyou` | [官网](https://www.findjichang.com/go/wuyou/?from=/github/) |
 | 6 | [跨界云](https://www.findjichang.com/jichang/kuajie-yun/) | ¥20 · 120GB | ¥96 · 每月60GB | ¥8 | `kuajie` | [官网](https://www.findjichang.com/go/kuajie-yun/?from=/github/) |
 | 7 | [灵猫](https://www.findjichang.com/jichang/lingmao/) | — | ¥85 · 每月45GB | ¥7.1 | `lingmao` | [官网](https://www.findjichang.com/go/lingmao/?from=/github/) |
 | 8 | [闪跃](https://www.findjichang.com/jichang/shanyue/) | ¥24 · 150GB | ¥96 · 每月60GB | ¥8 | `shanyue` | [官网](https://www.findjichang.com/go/shanyue/?from=/github/) |
@@ -32,7 +32,7 @@
 2. **[微风](https://www.findjichang.com/jichang/weifeng/)**：月付「乘风」¥27 每月 200GB，是前十名里月付流量给得最多的入门套餐；另有不限时「信风」¥200 / 270GB，可以当备用。本站记录到 62 个节点。
 3. **[飞猫云](https://www.findjichang.com/jichang/feimao-yun/)**：学生版 ¥84/年（每月 50GB）适合轻度用户，月付星耀版 ¥25 / 150GB 适合日常刷视频；本站记录到 71 个节点，地区覆盖最广，还有 1000GB 不限时套餐。
 4. **[Firefly](https://www.findjichang.com/jichang/firefly/)**：月付 Lite ¥25 / 150GB，年付 ¥96 每月 60GB，套餐梯度清楚；本站记录到 50 个节点，另有 Firefly 流媒体与 AI 使用指南。
-5. **[无忧](https://www.findjichang.com/jichang/wuyou/)**：月付「舒心」¥19 / 100GB，年付 MINI ¥79（每月 40GB），是前十名里年付最便宜的一家，适合预算有限的新手。
+5. **[无忧](https://www.findjichang.com/jichang/wuyou/)**：月付「舒心」¥25 / 160GB，年付 MINI ¥79（每月 50GB），是前十名里年付最便宜的一家，适合预算有限的新手。
 
 ## 按预算选机场
 

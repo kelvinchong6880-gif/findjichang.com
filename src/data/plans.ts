@@ -20,7 +20,7 @@ export const plans: Record<string, PlanSet> = {
   weifeng: { month: { name: '乘风', price: 27, gb: 200 }, year: { name: '清风', price: 137, gb: 100 }, once: { name: '信风', price: 200, gb: 270 }, promo: 'weifeng90' },
   'feimao-yun': { month: { name: '星耀版', price: 25, gb: 150 }, year: { name: '学生版', price: 84, gb: 50 }, once: { name: '不限时套餐', price: 680, gb: 1000 }, promo: 'flycat888' },
   firefly: { month: { name: 'Firefly Lite', price: 25, gb: 150 }, year: { name: '年付版', price: 96, gb: 60 }, promo: 'firefly' },
-  wuyou: { month: { name: '舒心', price: 19, gb: 100 }, year: { name: 'MINI', price: 79, gb: 40 }, promo: 'wuyou' },
+  wuyou: { month: { name: '舒心', price: 25, gb: 160 }, year: { name: 'MINI', price: 79, gb: 50 }, once: { name: '100G 永久不限时', price: 98, gb: 100 }, promo: 'wuyou' },
   'kuajie-yun': { month: { name: '轻云 Lite', price: 20, gb: 120 }, year: { name: '年付版', price: 96, gb: 60 }, promo: 'kuajie' },
   lingmao: { year: { name: '年付小包', price: 85, gb: 45 }, promo: 'lingmao', note: '只有年付套餐，另有年付 Small ¥195（150GB/月）' },
   shanyue: { month: { name: '闪动 Flicker', price: 24, gb: 150 }, year: { name: '年付版', price: 96, gb: 60 }, promo: 'shanyue' },
