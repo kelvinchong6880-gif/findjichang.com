@@ -162,8 +162,9 @@ const description = `找机场整理${brands.length}家机场的测评、套餐�
         <div class="fj-table-wrap"><table class="fj-table">
           <thead><tr><th scope="col">日期</th><th scope="col">更新内容</th></tr></thead>
           <tbody>
-            <tr><td class="fj-num"><strong>{HOME_UPDATED_LABEL}</strong></td><td>新增 {speedRows.length} 家机场的节点测速截图，首页加入“最新机场测速更新”表；价格未变动，仍以 {UPDATED_LABEL} 的整理为准。</td></tr>
-            <tr><td class="fj-num"><strong>{UPDATED_LABEL}</strong></td><td>调整推荐排名，补充 Firefly、SOGO云、飞V 测速记录。{movers.length > 0 && <>排名上升较多的有 {movers.map((r, i) => <>{i > 0 && '、'}<a href={`/jichang/${r.brand.slug}/`}>{r.brand.name}</a>（第 {prevRank[r.brand.slug]} → 第 {r.brand.rank} 名）</>)}。</>}</td></tr>
+            <tr><td class="fj-num"><strong>{UPDATED_LABEL}</strong></td><td>复核 34 家机场的官网套餐价格、优惠码和注册链接，更新各测评页套餐表。变化较大的有：<a href="/jichang/weifeng/">微风</a>月付乘风降到 ¥25、年付清风改为 ¥99（每月 60GB）；<a href="/jichang/ermao/">二猫云</a>年付小包调整为 ¥96；<a href="/jichang/guangsu/">光速云</a>入门月付改为 ¥25 / 168GB；<a href="/jichang/lingmao/">灵猫</a>、<a href="/jichang/weitu-cloud/">唯兔云</a>、<a href="/jichang/shanshui-cloud/">山水云</a>新增月付套餐；<a href="/jichang/jisu-cloud/">极速cloud</a>套餐重新整理。</td></tr>
+            <tr><td class="fj-num"><strong>{HOME_UPDATED_LABEL}</strong></td><td>新增 {speedRows.length} 家机场的节点测速截图，首页加入“最新机场测速更新”表；价格未变动。</td></tr>
+            <tr><td class="fj-num"><strong>2026 年 11 月 1 日</strong></td><td>调整推荐排名，补充 Firefly、SOGO云、飞V 测速记录。{movers.length > 0 && <>排名上升较多的有 {movers.map((r, i) => <>{i > 0 && '、'}<a href={`/jichang/${r.brand.slug}/`}>{r.brand.name}</a>（第 {prevRank[r.brand.slug]} → 第 {r.brand.rank} 名）</>)}。</>}</td></tr>
             <tr><td class="fj-num"><strong>2026 年 10 月 19 日</strong></td><td>复核 {brands.length} 家机场的套餐价格，调整推荐排名。</td></tr>
             <tr><td class="fj-num"><strong>2026 年 10 月 4 日</strong></td><td>整理各家入门套餐价格，新增按价格、单价和排名分类的页面。</td></tr>
           </tbody>

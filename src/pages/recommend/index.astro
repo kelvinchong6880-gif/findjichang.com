@@ -17,7 +17,7 @@ const cheapYear = byYearPrice.filter((r) => r.brand.rank <= 10)[0];
 const tags: Record<string, string> = { 'sogo-yun': '综合首选', 'feimao-yun': '节点最多', muguang: '入门实惠', weifeng: '流量最足', 'yuzhou-cloud': '月付流量多', ermao: '低价均衡', guangsu: '均衡', xingdaomeng: '新手易懂', firefly: '流媒体 / AI', wuyou: '年付最便宜', 'kuajie-yun': '大流量', lingmao: '只卖年付', shanyue: '均衡', 'jilian-cloud': '月付门槛最低', u1s1: '节点多', flyv: '追剧' };
 const scenes = [
   { t: '第一次买、预算有限', r: cheapMonth, d: `月付 ${yuan(cheapMonth.plan.month!.price)} / ${fmtGB(cheapMonth.plan.month!.gb)}，先买一个月试用。`, href: '/knowledge/monthly-vs-annual-plan/', l: '月付和年付怎么选' },
-  { t: '每天刷视频、追剧', r: rows.find((r) => r.brand.slug === 'weifeng')!, d: '月付 ¥27 每月 200GB，前十名里入门流量最多。', href: '/recommend/weifeng/', l: '微风机场专题' },
+  { t: '每天刷视频、追剧', r: rows.find((r) => r.brand.slug === 'weifeng')!, d: `月付 ${yuan(rows.find((r) => r.brand.slug === 'weifeng')!.plan.month!.price)} 每月 200GB，前十名里入门流量最多。`, href: '/recommend/weifeng/', l: '微风机场专题' },
   { t: '用得少，一年付一次', r: cheapYear, d: `年付 ${yuan(cheapYear.plan.year!.price)}；飞猫云学生版 ¥84/年也可以，每月 40–50GB 够查资料。`, href: '/knowledge/monthly-data-estimator/', l: '每月流量估算' },
   { t: '看 Netflix、用 ChatGPT', r: rows.find((r) => r.brand.slug === 'firefly')!, d: '有专门的流媒体与 AI 使用指南；ChatGPT 记得选日本、新加坡、美国节点。', href: '/recommend/firefly-streaming-ai/', l: 'Firefly 流媒体与 AI 指南' },
 ];
