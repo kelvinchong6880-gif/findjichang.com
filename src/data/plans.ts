@@ -1,4 +1,4 @@
-// 各机场入门套餐（整理自各机场官网套餐，2026-11-29 复核整理）
+// 各机场入门套餐（整理自各机场官网套餐，2026-12-04 更新）
 // month：最便宜的月付套餐；year：最便宜的年付套餐（流量为每月）；once：最便宜的不限时 / 一次性流量包
 import { brands, type Brand } from './brands';
 
@@ -12,9 +12,9 @@ export interface PlanSet {
   note?: string;
 }
 
-export const UPDATED = '2026-11-29';
-export const UPDATED_LABEL = '2026 年 11 月 29 日';
-export const UPDATED_MONTH = '2026年11月';
+export const UPDATED = '2026-12-04';
+export const UPDATED_LABEL = '2026 年 12 月 4 日';
+export const UPDATED_MONTH = '2026年12月';
 
 export const plans: Record<string, PlanSet> = {
   weifeng: { month: { name: '乘风', price: 25, gb: 200 }, year: { name: '清风', price: 99, gb: 60 }, once: { name: '微风·不限时', price: 100, gb: 100 }, promo: 'weifeng90' },

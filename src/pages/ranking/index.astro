@@ -53,7 +53,7 @@ const criteria = [
   { k: '读者反馈', d: '读者通过联系页反馈的可用性问题、跑路和涨价消息。', s: '读者来信，核实后更新' },
 ];
 const faq = [
-  { q: '机场排行榜第一名是哪家？', a: `本站${UPDATED_MONTH}机场排行榜第一名是${rows[0].brand.name}：月付基础版 ¥25 每月 150GB，年付小包 ¥98（每月 60GB），月付最高有 1.1TB 的大流量档，优惠码 sogo10000。第二、三名是${rows[1].brand.name}和${rows[2].brand.name}。` },
+  { q: '机场排行榜第一名是哪家？', a: `本站${UPDATED_MONTH}机场排行榜第一名是${rows[0].brand.name}：月付基础版 ¥25 每月 150GB，年付小包 ¥98（每月 60GB），月付最高有 1.1TB 的大流量档，12 月新增 ¥78 / 150GB 的 IEPL 顶级专线版，优惠码 sogo10000。第二、三名是${rows[1].brand.name}和${rows[2].brand.name}。` },
   { q: '十大机场有哪些？', a: `本站排行榜前十名依次是：${top10.map((r) => r.brand.name).join('、')}。每家的价格和推荐理由见本页表格，详细情况看各自的测评页。` },
   { q: '排行榜多久更新一次？', a: '价格和套餐每月复核一次，有机场调整套餐、涨价或停运时会及时更新排名，页面顶部显示最近更新日期。' },
   { q: '这次排行榜有哪些变化？', a: `${UPDATED_LABEL}这次调整后，前五名是 ${rows.slice(0, 5).map((r) => r.brand.name).join('、')}。${risers.length ? `排名上升较多的有 ${risers.map((r) => `${r.brand.name}（第 ${prevRank[r.brand.slug]} → 第 ${r.brand.rank} 名）`).join('、')}。` : ''}完整变化见本页“本月排名变化”表。` },

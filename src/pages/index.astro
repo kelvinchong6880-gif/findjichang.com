@@ -13,7 +13,7 @@ import { itemListSchema } from '../lib/structured-data';
 import { speedUpdates, HOME_UPDATED_LABEL } from '../data/speed-updates';
 
 const top3 = rows.slice(0, 3);
-const top10 = rows.slice(0, 10);
+const top5 = rows.slice(0, 5);
 const cheapest = byMonthPrice[0];
 const cheapTop = byMonthPrice.filter((r) => r.brand.rank <= 10)[0];
 const nameOf = (slug: string) => brands.find((b) => b.slug === slug)?.name ?? slug;
@@ -26,7 +26,7 @@ const useCases = [
   { t: '全家共用、经常下载', picks: ['sogo-yun', 'kuajie-yun'], d: 'SOGO云月付最高有 1.1TB 档，跨界云有 830GB 和 1.8TB 的大流量套餐，多台设备一起用也够。', href: '/knowledge/unlimited-devices-explained/', l: '不限设备数是什么意思' },
 ];
 const proscons: Record<string, { good: string; watch: string }> = {
-  'sogo-yun': { good: '月付从 150GB 到 1.1TB 共 4 档，流量不够可直接升级；优惠码 sogo10000。', watch: '年付小包每月只有 60GB，流量用得多的人建议选月付。' },
+  'sogo-yun': { good: '月付从 150GB 到 1.1TB 共 4 档，流量不够可直接升级；12 月新增 ¥78 / 150GB 的 IEPL 顶级专线版；优惠码 sogo10000。', watch: '年付小包每月只有 60GB，流量用得多的人建议选月付。' },
   'feimao-yun': { good: '本站记录到 71 个节点，地区覆盖最广；学生版 ¥84/年。', watch: '学生版每月 50GB，只适合轻度使用；追剧要选月付星耀版。' },
   muguang: { good: '月付基础版 ¥20 / 120GB，前三名里入门门槛最低。', watch: '年付轻量版 ¥109，在前十名的年付小包里价格偏高。' },
 };
@@ -71,7 +71,7 @@ const title = `机场推荐2026：${brands.length}家机场测评、价格对比
 const description = `找机场整理${brands.length}家机场的测评、套餐价格和节点资料，给出2026年机场推荐前十名、机场排行榜、便宜机场和性价比机场对比，月付最低 ${yuan(cheapest.plan.month!.price)} 起，并提供 Clash、小火箭等客户端新手教程（${UPDATED_MONTH}更新）。`;
 ---
 <BaseLayout title={title} description={description}>
-  <JsonLd data={itemListSchema(`${UPDATED_MONTH}机场推荐`, top10.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` })))} />
+  <JsonLd data={itemListSchema(`${UPDATED_MONTH}机场推荐`, top5.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` })))} />
   <main>
     <section class="hero"><div class="hero-glow"></div><div class="page-shell hero-grid">
       <div class="hero-copy">
@@ -124,9 +124,10 @@ const description = `找机场整理${brands.length}家机场的测评、套餐�
       </section>
 
       <section class="fj-section">
-        <h2>机场排行榜前十名</h2>
-        <p class="fj-why">下表是本站推荐顺序的前十名，列出每家的月付入门价、年付最低价和折合月价。点机场名可以进入独立测评页，查看完整套餐和节点记录；想把更多机场放在一起比较，可以用 <a href="/compare/">机场对比表</a>。</p>
-        <RankTable rows={top10} from="/" mode="rank" />
+        <h2>机场排行榜前五名</h2>
+        <p class="fj-why">下表是本站推荐顺序的前五名，列出每家的月付入门价、年付最低价和折合月价。第 6 名以后的机场、每月排名变化和按价格分类的小榜，都放在 <a href="/ranking/">机场排行榜</a> 页面里。</p>
+        <RankTable rows={top5} from="/" mode="rank" />
+        <p style="margin-top:16px"><a class="button" href="/ranking/">查看完整机场排行榜（{brands.length} 家） <span>→</span></a></p>
       </section>
 
       <section class="fj-section">
@@ -162,7 +163,8 @@ const description = `找机场整理${brands.length}家机场的测评、套餐�
         <div class="fj-table-wrap"><table class="fj-table">
           <thead><tr><th scope="col">日期</th><th scope="col">更新内容</th></tr></thead>
           <tbody>
-            <tr><td class="fj-num"><strong>{UPDATED_LABEL}</strong></td><td>复核 34 家机场的官网套餐价格、优惠码和注册链接，更新各测评页套餐表。变化较大的有：<a href="/jichang/weifeng/">微风</a>月付乘风降到 ¥25、年付清风改为 ¥99（每月 60GB）；<a href="/jichang/ermao/">二猫云</a>年付小包调整为 ¥96；<a href="/jichang/guangsu/">光速云</a>入门月付改为 ¥25 / 168GB；<a href="/jichang/lingmao/">灵猫</a>、<a href="/jichang/weitu-cloud/">唯兔云</a>、<a href="/jichang/shanshui-cloud/">山水云</a>新增月付套餐；<a href="/jichang/jisu-cloud/">极速cloud</a>套餐重新整理。</td></tr>
+            <tr><td class="fj-num"><strong>{UPDATED_LABEL}</strong></td><td><a href="/jichang/sogo-yun/">SOGO云</a>新增月付“顶级专线版”：¥78 / 每月 150GB，IEPL 专线、全节点 1 倍率、不限设备数；首页排行榜改为只列前五名，完整名单移到 <a href="/ranking/">机场排行榜</a>。</td></tr>
+            <tr><td class="fj-num"><strong>2026 年 11 月 29 日</strong></td><td>复核 34 家机场的官网套餐价格、优惠码和注册链接，更新各测评页套餐表。变化较大的有：<a href="/jichang/weifeng/">微风</a>月付乘风降到 ¥25、年付清风改为 ¥99（每月 60GB）；<a href="/jichang/ermao/">二猫云</a>年付小包调整为 ¥96；<a href="/jichang/guangsu/">光速云</a>入门月付改为 ¥25 / 168GB；<a href="/jichang/lingmao/">灵猫</a>、<a href="/jichang/weitu-cloud/">唯兔云</a>、<a href="/jichang/shanshui-cloud/">山水云</a>新增月付套餐；<a href="/jichang/jisu-cloud/">极速cloud</a>套餐重新整理。</td></tr>
             <tr><td class="fj-num"><strong>{HOME_UPDATED_LABEL}</strong></td><td>新增 {speedRows.length} 家机场的节点测速截图，首页加入“最新机场测速更新”表；价格未变动。</td></tr>
             <tr><td class="fj-num"><strong>2026 年 11 月 1 日</strong></td><td>调整推荐排名，补充 Firefly、SOGO云、飞V 测速记录。{movers.length > 0 && <>排名上升较多的有 {movers.map((r, i) => <>{i > 0 && '、'}<a href={`/jichang/${r.brand.slug}/`}>{r.brand.name}</a>（第 {prevRank[r.brand.slug]} → 第 {r.brand.rank} 名）</>)}。</>}</td></tr>
             <tr><td class="fj-num"><strong>2026 年 10 月 19 日</strong></td><td>复核 {brands.length} 家机场的套餐价格，调整推荐排名。</td></tr>
