@@ -37,7 +37,7 @@ export const plans: Record<string, PlanSet> = {
   'laomao-cloud': { month: { name: 'E 套餐', price: 40, gb: 300 }, quarter: { name: 'B 套餐', price: 45, gb: 50 } },
   ermao: { month: { name: '白猫套餐', price: 20, gb: 130 }, year: { name: '二猫年付小包', price: 96, gb: 60 }, once: { name: '不限时套餐', price: 100, gb: 100 }, promo: 'ermao888' },
   sujie: { month: { name: '单月试用', price: 15, gb: 50 }, year: { name: '限时年付', price: 90, gb: 70 }, note: '¥15 单月试用不参加优惠；老用户季付及以上可用优惠码 xf888（8 折）' },
-  'flashget-cloud': { once: { name: '试用套餐', price: 6.8, gb: 20 }, note: '只卖不限时流量包，标准套餐 ¥24 / 100GB' },
+  'flashget-cloud': { once: { name: '试用套餐', price: 6.8, gb: 20 }, note: '永久流量包标准套餐 ¥24 / 100GB；另有日享包（包月 ¥28 / 30 天，每日上限 60GB），因每日额度不能累计，未计入月付比较' },
   xxyun: { month: { name: '初级—月付 100G', price: 9.99, gb: 100 }, year: { name: '初级 年付', price: 89.99, gb: 100 }, promo: 'xxyun', note: '月付另有 ¥19.9 / 300GB、¥39.9 / 1000GB；优惠码 xxyun 只能用一次' },
   yifan: { month: { name: '轻享版', price: 20, gb: 150 }, quarter: { name: '轻享版限时季付', price: 48, gb: 150 }, year: { name: '98¥ · 年付小包', price: 98, gb: 60 }, once: { name: '轻享版 · 不限时包', price: 100, gb: 100 }, promo: '1FLYYUN' },
   edgenova: { month: { name: '限时体验月付小包', price: 15, gb: 50 }, year: { name: '限时年付', price: 98, gb: 45 }, once: { name: '永久不限时 100G', price: 100, gb: 100 }, promo: 'EGS101', note: '¥15 体验月付不参加优惠；半年付及以上用优惠码 EGS11（8 折），半年付以下用 EGS101（85 折）' },
