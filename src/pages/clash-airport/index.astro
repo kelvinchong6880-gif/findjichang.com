@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import RankTable from '../../components/fj/RankTable.astro';
+import PickCard from '../../components/fj/PickCard.astro';
+import Faq from '../../components/fj/Faq.astro';
+import { rows, yuan, fmtGB, UPDATED, UPDATED_LABEL, UPDATED_MONTH } from '../../data/plans';
+import { reasons } from '../../data/picks';
+import { itemListSchema, articleSchema, howToSchema } from '../../lib/structured-data';
+
+const path = '/clash-airport/';
+const cards = rows.slice(0, 5);
+const top15 = rows.slice(0, 15);
+const cheapMonth = top15.filter((r) => r.plan.month).sort((a, b) => a.plan.month!.price - b.plan.month!.price || a.brand.rank - b.brand.rank)[0];
+const pickReason = (r: (typeof rows)[number]) => reasons[r.brand.slug] ?? `月付 ${r.plan.month ? `${yuan(r.plan.month.price)} / ${fmtGB(r.plan.month.gb)}` : '以官网为准'}；在本站推荐中排第 ${r.brand.rank} 名。`;
+
+const clients = [
+  { os: 'Windows', app: 'Clash Verge Rev', core: 'Mihomo（Clash Meta）', note: 'Clash for Windows 已停更，现在 Windows 上主流用 Clash Verge Rev。', l: 'Clash Verge Rev Windows 教程', href: '/guide/clash-verge-rev-windows-tutorial-2026/' },
+  { os: 'macOS', app: 'Clash Verge Rev', core: 'Mihomo', note: '同一个客户端，Mac 版操作和 Windows 基本一样。', l: 'Clash Verge Mac 教程', href: '/guide/clash-verge-mac-client-tutorial-guide/' },
+  { os: 'Android', app: 'Clash for Android / Clash Meta for Android', core: '原版 / Mihomo', note: '要用 Hysteria2、Reality 等新协议节点，选 Meta 版。', l: 'Clash for Android 教程', href: '/guide/clash-for-android-tutorial-configuration-guide/' },
+  { os: 'iPhone / iPad', app: 'Shadowrocket（小火箭）、Stash', core: '—', note: 'iOS 没有官方 Clash，小火箭和 Stash 都能导入机场订阅。', l: 'Shadowrocket 教程', href: '/guide/ios-shadowrocket-proxy-complete-guide/' },
+  { os: '软路由', app: 'OpenClash', core: 'Mihomo', note: '全家设备一起翻，电视、游戏机也能用。', l: 'OpenClash 教程', href: '/guide/soft-router-openclash-tutorial/' },
+];
+
+const checks = [
+  { k: '有没有 Clash 订阅', d: '机场后台“一键订阅”里要有 Clash / Clash Meta（Mihomo）选项。主流机场基本都有，买前在官网文档里确认一下。' },
+  { k: '节点协议', d: '新协议（Hysteria2、TUIC、VLESS Reality）需要 Mihomo 内核，旧版 Clash 导入后会报错或节点缺失。', l: '新协议说明', href: '/knowledge/hysteria2-tuic-reality/' },
+  { k: '分流规则', d: '好的 Clash 订阅自带分流规则，国内网站直连、国外网站走代理，不用自己写规则。', l: 'Clash 分流设置', href: '/guide/domestic-website-slow-clash-routing-tutorial/' },
+  { k: '节点倍率', d: 'Clash 节点名称里常写着 “x2”“x0.5”，代表流量倍率。日常用 1 倍率节点最划算。', l: '倍率与重置日期', href: '/knowledge/traffic-multiplier-and-renewal/' },
+  { k: '晚高峰表现', d: 'Clash 里测出的延迟只能看连通，晚上 8–11 点实际刷视频才是真实体验。', l: '晚高峰怎么测', href: '/knowledge/peak-hour-testing/' },
+];
+
+const steps = [
+  { name: '在机场后台复制 Clash 订阅链接', text: '登录机场官网，进入“一键订阅”或“使用文档”，选择 Clash / Clash Meta，复制订阅链接。订阅链接等于账号密码，不要发给别人。' },
+  { name: '在 Clash 客户端导入订阅', text: '打开 Clash Verge Rev 的“订阅”页面（Android 是“配置”），粘贴链接后点导入，等待节点列表更新完成。' },
+  { name: '选择规则模式和节点', text: '模式选“规则”，国内网站直连、国外网站走代理；在“代理”页面选一个延迟低的节点。' },
+  { name: '打开系统代理或 TUN 模式', text: '浏览器上网开“系统代理”即可；游戏、命令行等不走系统代理的软件，再开 TUN 模式。' },
+];
+
+const problems = [
+  { k: '节点全部超时（显示红色）', d: '先更新订阅，再检查系统时间是否准确；还不行就换一个网络环境测试。', l: '节点超时排查', href: '/guide/node-timeout-red-troubleshooting-tutorial/' },
+  { k: '导入订阅报错', d: '多半是客户端内核太旧，换 Clash Verge Rev 或 Meta 版；只有 v2ray 链接时可以先转换格式。', l: '订阅转换教程', href: '/guide/subconverter-node-conversion-tutorial/' },
+  { k: '开了代理国内网站变慢', d: '一般是开了全局模式，切回规则模式即可。', l: '规则模式与全局模式', href: '/guide/global-vs-rule-pac-mode-tutorial/' },
+  { k: '部分软件不走代理', d: '游戏、Microsoft Store 等软件不读系统代理，需要开 TUN 模式。', l: 'TUN 模式教程', href: '/guide/tun-mode-clash-sing-box-tutorial/' },
+];
+
+const faq = [
+  { q: 'Clash 用哪家机场好？', a: `本站推荐顺序里排前面的${cards.map((r) => r.brand.name).join('、')}都可以直接导入 Clash 使用。第一次买建议先月付一个月，在自己的网络里晚高峰测一测再决定是否续费。完整名单见机场排行榜。` },
+  { q: 'Clash 本身要钱吗？', a: 'Clash Verge Rev、Clash Meta for Android 等客户端是免费开源软件，只负责连接节点；节点要向机场购买，机场是按月或按年收费的。' },
+  { q: 'Clash 订阅和 v2ray 订阅有什么区别？', a: 'Clash 订阅是一份 YAML 配置，里面除了节点还带分流规则；v2ray 订阅一般只是节点链接列表。用 Clash 客户端时优先复制机场后台的 Clash 订阅。' },
+  { q: '最便宜的 Clash 机场多少钱？', a: `本站推荐前 15 名里，月付最便宜的是${cheapMonth.brand.name}：${yuan(cheapMonth.plan.month!.price)}/月 ${fmtGB(cheapMonth.plan.month!.gb)}。预算更低的可以看便宜机场推荐。` },
+  { q: 'Clash for Windows 还能用吗？', a: 'Clash for Windows 已经停止更新，新协议节点支持不好，也存在安全隐患。建议换成 Clash Verge Rev，订阅链接可以直接导入。' },
+  { q: '一个机场订阅能在几台设备上用 Clash？', a: '很多机场不限制设备数量，有的限制同时在线的 IP 数，也有套餐写明只能 3–5 台设备同时使用。具体以套餐说明为准。' },
+];
+
+const title = `Clash机场推荐2026：适合Clash Verge / Clash Meta的机场（${UPDATED_MONTH}）`;
+const description = `Clash机场推荐（${UPDATED_MONTH}更新）：整理适合 Clash Verge Rev、Clash Meta for Android、OpenClash 使用的机场，附各系统 Clash 客户端对照、导入订阅 4 步、选 Clash 机场要看的 5 点和常见报错处理。`;
+const schemas = [
+  itemListSchema(`${UPDATED_MONTH} Clash 机场推荐`, cards.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` }))),
+  articleSchema({ title, description, path, publishedAt: new Date('2026-12-09T00:00:00+08:00'), updatedAt: new Date(`${UPDATED > '2026-12-09' ? UPDATED : '2026-12-09'}T00:00:00+08:00`) }),
+  howToSchema('Clash 导入机场订阅', '把机场的 Clash 订阅导入 Clash Verge Rev 等客户端的步骤', steps),
+];
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <JsonLd data={schemas} />
+  <main class="fj-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: 'Clash 机场推荐' }]} />
+    <p class="fj-updated">更新于 <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+    <h1>Clash 机场推荐 2026：适合 Clash 订阅的机场怎么选</h1>
+    <p class="fj-lead">已经装好 Clash Verge Rev、Clash Meta 或 OpenClash，只差一个能用的机场？这一页先给出适合 Clash 用户的机场，再讲各系统该用哪个 Clash 客户端、怎么导入订阅、出问题怎么处理。还没定机场的话，也可以先看总的 <a href="/">机场推荐</a>。</p>
+    <p class="fj-note">价格整理于 {UPDATED_LABEL}，以官网结算页为准。推荐顺序沿用本站综合排名。</p>
+
+    <section class="fj-section">
+      <h2>适合 Clash 用户的机场推荐</h2>
+      <p class="fj-why">下面 5 家都提供 Clash 订阅，可以一键导入 Clash Verge Rev 等客户端。顺序沿用本站综合排名，主要看稳定性、套餐是否清楚、价格是否合理。</p>
+      <div class="fj-cards">{cards.map((r, i) => <PickCard brand={r.brand} num={i + 1} reason={pickReason(r)} from={path} top={i === 0} />)}</div>
+    </section>
+
+    <section class="fj-section">
+      <h2>各系统用哪个 Clash 客户端</h2>
+      <p class="fj-why">机场订阅是通用的，同一个订阅链接可以在电脑、手机、路由器上同时用。关键是选对客户端：现在主流客户端都换成了 Mihomo（Clash Meta）内核，支持的节点协议更多。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">系统</th><th scope="col">推荐客户端</th><th scope="col">内核</th><th scope="col">说明</th><th scope="col">教程</th></tr></thead>
+        <tbody>{clients.map((c) => <tr><td><strong>{c.os}</strong></td><td>{c.app}</td><td>{c.core}</td><td>{c.note}</td><td><a href={c.href}>{c.l}</a></td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>选 Clash 机场要看的 5 点</h2>
+      <p class="fj-why">对 Clash 用户来说，除了价格和速度，还要看订阅格式和协议能不能被客户端正常识别。下表是买之前值得确认的地方。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">看什么</th><th scope="col">说明</th><th scope="col">延伸阅读</th></tr></thead>
+        <tbody>{checks.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td>{x.href ? <a href={x.href}>{x.l}</a> : '—'}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>Clash 导入机场订阅：4 步完成</h2>
+      <p class="fj-why">以 Clash Verge Rev 为例，其他 Clash 客户端的步骤基本相同。</p>
+      <ol class="fj-list">{steps.map((s) => <li><strong>{s.name}</strong>：{s.text}</li>)}</ol>
+    </section>
+
+    <section class="fj-section">
+      <h2>Clash 机场常见问题处理</h2>
+      <p class="fj-why">导入后连不上，大部分是客户端或设置的问题，不一定是机场坏了。先按下表排查，再联系机场工单。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">现象</th><th scope="col">怎么处理</th><th scope="col">详细教程</th></tr></thead>
+        <tbody>{problems.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td><a href={x.href}>{x.l}</a></td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>更多可以用 Clash 的机场</h2>
+      <p class="fj-why">下表是本站推荐前 15 名机场的入门价格，都可以在 Clash 里使用。想看全部机场的排名和价格，见 <a href="/ranking/">机场排行榜</a>；预算有限可以看 <a href="/cheap-airport/">便宜机场推荐</a>。</p>
+      <RankTable rows={top15} from={path} mode="rank" />
+    </section>
+
+    <Faq items={faq} title="Clash 机场常见问题" intro="关于 Clash 和机场，读者问得最多的是用哪家、要不要钱、订阅怎么导入，下面逐一回答。" />
+  </main>
+</BaseLayout>

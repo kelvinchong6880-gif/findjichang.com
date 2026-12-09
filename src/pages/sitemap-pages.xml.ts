@@ -20,13 +20,13 @@ export const GET: APIRoute = async () => {
     return `<url><loc>${escapeXml(loc)}</loc><lastmod>${lastmod}</lastmod></url>`;
   });
   const staticPaths = [
-    '/', '/recommend/', '/ranking/', '/cheap-airport/', '/best-value-airport/',
+    '/', '/recommend/', '/ranking/', '/cheap-airport/', '/best-value-airport/', '/clash-airport/', '/pay-as-you-go-airport/',
     '/recommend/weifeng/', '/recommend/feimao-yun/', '/recommend/firefly-streaming-ai/', '/recommend/weifeng-stability/',
     '/jichang/', '/compare/', '/guide/', '/knowledge/',
     '/about/', '/author/', '/contact/', '/methodology/', '/corrections/', '/affiliate-disclosure/', '/privacy/', '/terms/', '/disclaimer/',
   ];
   // 榜单类页面的数据来自 plans.ts，跟随价格更新日期；其他静态页保持原日期
-  const plansPaths = ['/', '/recommend/', '/ranking/', '/cheap-airport/', '/best-value-airport/', '/compare/'];
+  const plansPaths = ['/', '/recommend/', '/ranking/', '/cheap-airport/', '/best-value-airport/', '/compare/', '/clash-airport/', '/pay-as-you-go-airport/'];
   const plansUpdated = new Date(`${UPDATED}T00:00:00.000Z`).toISOString();
   const staticUpdated = '2026-10-04T00:00:00.000Z';
   // 首页另有测速更新板块，取两者中较新的日期

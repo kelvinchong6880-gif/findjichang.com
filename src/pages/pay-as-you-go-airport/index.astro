@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import PickCard from '../../components/fj/PickCard.astro';
+import Logo from '../../components/fj/Logo.astro';
+import Go from '../../components/fj/Go.astro';
+import Faq from '../../components/fj/Faq.astro';
+import { rows, yuan, fmtGB, UPDATED, UPDATED_LABEL, UPDATED_MONTH } from '../../data/plans';
+import { itemListSchema, articleSchema } from '../../lib/structured-data';
+
+const path = '/pay-as-you-go-airport/';
+// 有不限时 / 一次性流量包的机场
+const onceRows = rows.filter((r) => r.plan.once);
+const gbPrice = (r: (typeof rows)[number]) => r.plan.once!.price / r.plan.once!.gb;
+const byGB = [...onceRows].sort((a, b) => gbPrice(a) - gbPrice(b) || a.brand.rank - b.brand.rank);
+const byTotal = [...onceRows].sort((a, b) => a.plan.once!.price - b.plan.once!.price || a.brand.rank - b.brand.rank);
+const cards = onceRows.slice(0, 5); // 按本站综合排名
+const pack100 = onceRows.filter((r) => r.plan.once!.gb === 100 && r.plan.once!.price <= 100);
+const cheapestTotal = byTotal[0];
+const cheapestGB = byGB[0];
+const big = onceRows.filter((r) => r.plan.once!.gb >= 500).sort((a, b) => gbPrice(a) - gbPrice(b));
+const pickReason = (r: (typeof rows)[number]) => {
+  const o = r.plan.once!;
+  return `不限时「${o.name}」${yuan(o.price)} 买 ${fmtGB(o.gb)}，折合每 GB ${yuan(Math.round((o.price / o.gb) * 100) / 100)}${r.plan.month ? `；也有月付 ${yuan(r.plan.month.price)} / ${fmtGB(r.plan.month.gb)}` : ''}。在本站推荐中排第 ${r.brand.rank} 名。`;
+};
+
+const vs = [
+  { k: '流量清零', a: '不清零，买多少用多少，用完为止。', b: '每月重置，当月没用完就作废。' },
+  { k: '每 GB 价格', a: '多在 ¥0.3–¥1.5 / GB，单价偏高。', b: '多在 ¥0.1–¥0.2 / GB，用得多更划算。' },
+  { k: '适合谁', a: '偶尔用、出差旅行、当备用机场。', b: '每天都用、每月用量稳定的人。' },
+  { k: '跑路损失', a: '一次付清，剩余流量越多损失越大。', b: '月付最多损失一个月。' },
+];
+const usage = [
+  { t: '只查资料、偶尔用 ChatGPT', m: '每月 3–10GB', d: '100GB 能用 1 年以上' },
+  { t: '每周看几次 YouTube（1080P）', m: '每月 20–40GB', d: '100GB 能用 2–5 个月' },
+  { t: '每天刷视频、追剧', m: '每月 100GB 以上', d: '按量不划算，建议改买月付' },
+];
+const tips = [
+  { k: '看清“不限时”的意思', d: '一般指流量不会按月清零，但账号长期不用、机场停运时剩余流量也会失效。' },
+  { k: '看设备限制', d: '有的流量包限制同时使用的设备数，例如隐形人小流量包只能 1 台，九云限 3–5 台。' },
+  { k: '看节点倍率', d: '按量包更要注意倍率，2 倍率节点用 1GB 扣 2GB，流量消耗会快一倍。' },
+  { k: '别买太大的包', d: '先买 100GB 左右的小包，用完再买；一次买 1TB 虽然单价低，但机场停运时损失最大。' },
+];
+const faq = [
+  { q: '什么是按量计费机场？', a: '按量计费机场卖的是“不限时流量包”：一次买一定流量（例如 100GB），不按月清零，用完再买。和月付、年付每月重置流量不同，适合用得少或不规律的人。' },
+  { q: '最便宜的不限时流量包多少钱？', a: `按总价算，本站收录里最便宜的是${cheapestTotal.brand.name}「${cheapestTotal.plan.once!.name}」${yuan(cheapestTotal.plan.once!.price)} / ${fmtGB(cheapestTotal.plan.once!.gb)}；按每 GB 单价算最低的是${cheapestGB.brand.name}，${yuan(cheapestGB.plan.once!.price)} 买 ${fmtGB(cheapestGB.plan.once!.gb)}。` },
+  { q: '¥100 能买多少不限时流量？', a: `常见的是 ¥100 买 100GB，例如${pack100.slice(0, 5).map((r) => r.brand.name).join('、')}。每天只查资料的话，100GB 可以用很久。` },
+  { q: '按量计费和月付哪个划算？', a: '每月只用几 GB、或者用量忽多忽少，按量包不浪费；每月用量稳定在 20GB 以上，月付或年付的每 GB 单价只有按量包的几分之一，更省钱。' },
+  { q: '不限时流量包会过期吗？', a: '流量不会按月清零，但并不等于永久有效：机场停运、账号违规被封时剩余流量都会失效。所以不建议一次买太多。' },
+  { q: '能不能月付套餐加一个流量包当备用？', a: '可以，这是很常见的用法：主力用月付，另外在别的机场买一个小流量包，主力机场出问题时马上切换，平时不用也不浪费。' },
+];
+
+const title = `按量计费机场推荐2026：不限时流量包价格对比（${UPDATED_MONTH}）`;
+const description = `按量计费机场推荐（${UPDATED_MONTH}更新）：整理 ${onceRows.length} 家机场的不限时流量包，按总价和每 GB 单价排序，最低 ${yuan(cheapestTotal.plan.once!.price)} 起；附按量计费和月付的区别、100GB 能用多久和购买注意事项。`;
+const schemas = [
+  itemListSchema(`${UPDATED_MONTH}按量计费机场推荐`, cards.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` }))),
+  articleSchema({ title, description, path, publishedAt: new Date('2026-12-09T00:00:00+08:00'), updatedAt: new Date(`${UPDATED > '2026-12-09' ? UPDATED : '2026-12-09'}T00:00:00+08:00`) }),
+];
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <JsonLd data={schemas} />
+  <main class="fj-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '按量计费机场' }]} />
+    <p class="fj-updated">更新于 <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+    <h1>按量计费机场推荐 2026：不限时流量包怎么选</h1>
+    <p class="fj-lead">一个月只用几 GB，买月付总觉得浪费？按量计费机场（不限时流量包）买多少用多少，流量不按月清零。本站收录的机场里有 {onceRows.length} 家提供这种套餐，下面按推荐顺序、总价和每 GB 单价分别列出。想看包月套餐，可以回到 <a href="/">机场推荐</a> 首页。</p>
+    <p class="fj-note">价格整理于 {UPDATED_LABEL}，以官网结算页为准。</p>
+
+    <section class="fj-section">
+      <h2>推荐的按量计费机场</h2>
+      <p class="fj-why">流量包一次付清，机场靠不靠谱比单价更重要。这里只从有不限时套餐的机场里，按本站综合排名挑前 5 家。</p>
+      <div class="fj-cards">{cards.map((r, i) => <PickCard brand={r.brand} num={i + 1} reason={pickReason(r)} from={path} top={i === 0} />)}</div>
+    </section>
+
+    <section class="fj-section">
+      <h2>不限时流量包价格对比（按每 GB 单价）</h2>
+      <p class="fj-why">不同机场的流量包大小不一样，直接比总价容易被误导。下表按每 GB 单价从低到高排列，大流量包单价低，但一次花的钱也多。网际快车的 ¥6.8 / 20GB 是试用套餐，标准包是 ¥24 / 100GB。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">#</th><th scope="col">机场</th><th scope="col">套餐</th><th scope="col">价格</th><th scope="col">流量</th><th scope="col">每 GB</th><th scope="col">官网</th></tr></thead>
+        <tbody>{byGB.map((r, i) => <tr><td><span class:list={['fj-rank', i === 0 && 'is-1']}>{i + 1}</span></td><td><a class="fj-brand" href={`/jichang/${r.brand.slug}/`}><Logo slug={r.brand.slug} name={r.brand.name} size={28} />{r.brand.name}</a></td><td>{r.plan.once!.name}</td><td class="fj-num">{yuan(r.plan.once!.price)}</td><td>{fmtGB(r.plan.once!.gb)}</td><td class="fj-num fj-price">¥{gbPrice(r).toFixed(2)}</td><td><Go slug={r.brand.slug} from={path} placement="comparison-table" label="官网" small /></td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    {big.length > 0 && (
+      <section class="fj-section">
+        <h2>大流量不限时套餐（500GB 以上）</h2>
+        <p class="fj-why">全家共用或经常下载的人，可以看大流量包，每 GB 单价明显更低。但一次付的钱多，建议先用小包试过这家机场再买。</p>
+        <div class="fj-table-wrap"><table class="fj-table">
+          <thead><tr><th scope="col">机场</th><th scope="col">套餐</th><th scope="col">价格</th><th scope="col">流量</th><th scope="col">每 GB</th></tr></thead>
+          <tbody>{big.map((r) => <tr><td><a href={`/jichang/${r.brand.slug}/`}>{r.brand.name}</a></td><td>{r.plan.once!.name}</td><td class="fj-num">{yuan(r.plan.once!.price)}</td><td>{fmtGB(r.plan.once!.gb)}</td><td class="fj-num">¥{gbPrice(r).toFixed(2)}</td></tr>)}</tbody>
+        </table></div>
+      </section>
+    )}
+
+    <section class="fj-section">
+      <h2>按量计费和月付有什么区别</h2>
+      <p class="fj-why">按量包不是更便宜，而是更不浪费。用得少选按量，用得多选月付，下表是两种买法的主要区别。月付和年付的选择见 <a href="/knowledge/monthly-vs-annual-plan/">月付和年付怎么选</a>。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">对比项</th><th scope="col">按量计费（不限时包）</th><th scope="col">月付 / 年付</th></tr></thead>
+        <tbody>{vs.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.a}</td><td>{x.b}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>100GB 流量包能用多久</h2>
+      <p class="fj-why">买之前先估一下自己的用量。下表是常见用法的大致参考，实际用量和视频清晰度关系很大，更细的估算方法见 <a href="/knowledge/monthly-data-estimator/">每月流量估算</a>。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">用法</th><th scope="col">大约每月用量</th><th scope="col">100GB 能用多久</th></tr></thead>
+        <tbody>{usage.map((x) => <tr><td><strong>{x.t}</strong></td><td>{x.m}</td><td>{x.d}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>买不限时流量包的 4 个注意事项</h2>
+      <p class="fj-why">流量包一次付清，买错了比月付更亏。下单前对照下表检查一遍；担心机场跑路，可以看 <a href="/knowledge/shutdown-risk-checklist/">机场跑路风险自查清单</a>。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">注意事项</th><th scope="col">说明</th></tr></thead>
+        <tbody>{tips.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td></tr>)}</tbody>
+      </table></div>
+      <p class="fj-why">更多机场的月付、年付价格见 <a href="/ranking/">机场排行榜</a>，预算有限可以看 <a href="/cheap-airport/">便宜机场推荐</a>。</p>
+    </section>
+
+    <Faq items={faq} title="按量计费机场常见问题" intro="关于不限时流量包，读者最关心的是多少钱、会不会过期、和月付比哪个划算。" />
+  </main>
+</BaseLayout>
