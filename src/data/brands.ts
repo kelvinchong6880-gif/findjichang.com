@@ -13,7 +13,7 @@ export interface Brand {
 export const brands: Brand[] = [
   ['SOGO云', 'sogo-yun', 'https://wzjc.sogoyunaff.cc/#/?code=BC2BL855'],
   ['飞猫云', 'feimao-yun', 'https://flycat1.flycatvipaff.cc/#/?code=w5lO9fqB'],
-  ['暮光', 'muguang', 'https://niuyhb.twilightttt.homes/#/?code=2ILQOoYB'],
+  ['暮光', 'muguang', 'https://qqy.twilightaff.com/#/?code=2ILQOoYB'],
   ['微风', 'weifeng', 'https://edp01.breezenetaff.com/#/?code=hM8APccJ'],
   ['宇宙云', 'yuzhou-cloud', 'https://wzjc.yuzoucloud.cc/#/?code=IWowgER5'],
   ['二猫云', 'ermao', 'https://agvqp353.2maoyunaff.cc/#/?code=bvsFDmSt'],
