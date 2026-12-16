@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import RankTable from '../../components/fj/RankTable.astro';
+import PickCard from '../../components/fj/PickCard.astro';
+import Faq from '../../components/fj/Faq.astro';
+import { rows, yuan, fmtGB, UPDATED, UPDATED_LABEL, UPDATED_MONTH } from '../../data/plans';
+import { reasons } from '../../data/picks';
+import { itemListSchema, articleSchema, howToSchema } from '../../lib/structured-data';
+
+const path = '/shadowrocket-airport/';
+const cards = rows.slice(0, 5);
+const top15 = rows.slice(0, 15);
+const cheapYear = top15.filter((r) => r.plan.year).sort((a, b) => a.plan.year!.price - b.plan.year!.price || a.brand.rank - b.brand.rank)[0];
+const pickReason = (r: (typeof rows)[number]) => reasons[r.brand.slug] ?? `月付 ${r.plan.month ? `${yuan(r.plan.month.price)} / ${fmtGB(r.plan.month.gb)}` : '以官网为准'}；在本站推荐中排第 ${r.brand.rank} 名。`;
+
+const apps = [
+  { app: 'Shadowrocket（小火箭）', fit: '最多人用，界面简单，导入订阅一步到位', l: 'iPhone 小火箭教程', href: '/guide/ios-shadowrocket-proxy-complete-guide/' },
+  { app: 'Quantumult X（圈 X）', fit: '规则和重写功能强，适合想自己调规则的人', l: 'Quantumult X 教程', href: '/guide/quantumult-x-tutorial-configuration-guide/' },
+  { app: 'Loon', fit: '功能介于小火箭和圈 X 之间，插件生态丰富', l: 'Loon 教程', href: '/guide/loon-client-tutorial-configuration-guide/' },
+  { app: 'Surge', fit: '功能最完整，价格也最高，适合进阶用户', l: 'Surge 5 教程', href: '/guide/surge-5-basic-configuration-guide/' },
+];
+const checks = [
+  { k: '有没有小火箭订阅', d: '机场后台“一键订阅”里通常有 Shadowrocket 选项，点一下就能直接导入小火箭；没有的话复制通用订阅链接也可以。' },
+  { k: '节点协议', d: '小火箭支持的协议很多，常见的 VMess、VLESS、Trojan、Hysteria2 都能用，基本不用担心兼容。', l: '常见协议对比', href: '/knowledge/proxy-protocols-compared/' },
+  { k: '手机流量消耗', d: '手机上刷短视频很费流量，每天刷的话选每月 150GB 左右的套餐更稳。', l: '每月流量估算', href: '/knowledge/monthly-data-estimator/' },
+  { k: '设备数限制', d: '手机、iPad、电脑一起用的话，确认套餐允许的同时在线设备数够用。', l: '无限设备是什么意思', href: '/knowledge/unlimited-devices-explained/' },
+  { k: '订阅链接安全', d: '订阅链接等于账号密码，不要截图发群，泄露了马上在机场后台重置。', l: '订阅链接安全', href: '/knowledge/subscription-link-security/' },
+];
+const steps = [
+  { name: '准备非中国大陆的 Apple ID', text: '中国大陆 App Store 搜不到小火箭，需要用美区等海外 Apple ID 登录 App Store 购买下载。' },
+  { name: '下载并打开 Shadowrocket', text: '在海外区 App Store 搜索 Shadowrocket，付费下载后打开，允许添加 VPN 配置。' },
+  { name: '导入机场订阅', text: '在机场后台点“一键订阅 → Shadowrocket”自动导入；或者复制订阅链接，在小火箭右上角点“+”，类型选 Subscribe 后粘贴。' },
+  { name: '选节点并连接', text: '全局路由选“配置”（按规则分流），选一个延迟低的节点，打开顶部开关即可。' },
+];
+const problems = [
+  { k: '连上了但网页打不开', d: '先更新订阅再换节点；还不行检查全局路由是不是被改成了“直连”。', l: '节点超时排查', href: '/guide/node-timeout-red-troubleshooting-tutorial/' },
+  { k: '锁屏后经常断线', d: '在小火箭设置里打开“按需连接”，并允许后台刷新。', l: 'iPhone 小火箭教程', href: '/guide/ios-shadowrocket-proxy-complete-guide/' },
+  { k: 'ChatGPT 打不开或报错', d: '换美国、日本等节点试试，部分地区节点会被 ChatGPT 限制。', l: 'ChatGPT 1020 报错', href: '/guide/chatgpt-access-denied-1020-error-tutorial/' },
+  { k: 'Netflix 只能看自制剧', d: '说明当前节点没有解锁，换标有“解锁”或“原生”的节点。', l: 'Netflix 代理报错', href: '/guide/netflix-proxy-error-native-ip-tutorial/' },
+];
+const faq = [
+  { q: '小火箭用哪家机场好？', a: `本站推荐顺序里排前面的${cards.map((r) => r.brand.name).join('、')}都可以直接导入小火箭使用。第一次买建议先月付一个月，用手机在晚上高峰期实际刷一刷再决定。` },
+  { q: '小火箭要钱吗？', a: '小火箭本身要在海外区 App Store 付费下载，价格以 App Store 为准；节点要另外向机场购买。小火箭只是工具，没有自带节点。' },
+  { q: '国内 Apple ID 能下载小火箭吗？', a: '不能，中国大陆区 App Store 搜不到。需要用美区、港区等海外 Apple ID 登录 App Store，注册方法见本站的美区 Apple ID 注册教程。' },
+  { q: '买小火箭机场最便宜多少钱？', a: `本站推荐前 15 名里，年付最便宜的是${cheapYear.brand.name}：${yuan(cheapYear.plan.year!.price)}/年（每月 ${fmtGB(cheapYear.plan.year!.gb)}），适合手机上只查资料、用 ChatGPT 的人。` },
+  { q: '同一个机场能在小火箭和电脑上一起用吗？', a: '可以。同一个订阅链接，手机用小火箭、电脑用 Clash Verge Rev 等客户端同时导入就行，只要不超过套餐的设备数限制。' },
+  { q: '小火箭可以在 Mac 上用吗？', a: '可以，搭载 M 系列芯片的 Mac 能安装 iOS 版小火箭，步骤见本站的 Shadowrocket Mac 教程。' },
+];
+
+const title = `小火箭机场推荐2026：适合Shadowrocket订阅的机场（${UPDATED_MONTH}）`;
+const description = `Shadowrocket 小火箭机场推荐（${UPDATED_MONTH}更新）：整理适合 iPhone、iPad 小火箭使用的机场，附小火箭下载与导入订阅 4 步、选机场要看的 5 点、断线和 ChatGPT 打不开等常见问题处理。`;
+const schemas = [
+  itemListSchema(`${UPDATED_MONTH}小火箭机场推荐`, cards.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` }))),
+  articleSchema({ title, description, path, publishedAt: new Date('2026-12-16T00:00:00+08:00'), updatedAt: new Date(`${UPDATED > '2026-12-16' ? UPDATED : '2026-12-16'}T00:00:00+08:00`) }),
+  howToSchema('小火箭导入机场订阅', '在 iPhone 上用 Shadowrocket 导入机场订阅的步骤', steps),
+];
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <JsonLd data={schemas} />
+  <main class="fj-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '小火箭机场推荐' }]} />
+    <p class="fj-updated">更新于 <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+    <h1>小火箭机场推荐 2026：Shadowrocket 用户怎么选机场</h1>
+    <p class="fj-lead">iPhone、iPad 上翻墙，最常用的工具就是 Shadowrocket（小火箭）。小火箭本身不带节点，要配合机场订阅才能用。这一页先给出适合小火箭的机场，再讲怎么下载、导入订阅和处理常见问题。想看更全面的对比，可以先看 <a href="/">机场推荐</a>。</p>
+    <p class="fj-note">价格整理于 {UPDATED_LABEL}，以官网结算页为准。推荐顺序沿用本站综合排名。</p>
+
+    <section class="fj-section">
+      <h2>适合小火箭的机场推荐</h2>
+      <p class="fj-why">下面 5 家都提供订阅链接，可以一键导入小火箭。顺序沿用本站综合排名，主要看稳定性、套餐是否清楚、价格是否合理。</p>
+      <div class="fj-cards">{cards.map((r, i) => <PickCard brand={r.brand} num={i + 1} reason={pickReason(r)} from={path} top={i === 0} />)}</div>
+    </section>
+
+    <section class="fj-section">
+      <h2>iPhone 上的翻墙工具对比</h2>
+      <p class="fj-why">机场订阅是通用的，在这几个 iOS 工具里都能导入。新手直接用小火箭就够了。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">工具</th><th scope="col">适合谁</th><th scope="col">教程</th></tr></thead>
+        <tbody>{apps.map((x) => <tr><td><strong>{x.app}</strong></td><td>{x.fit}</td><td><a href={x.href}>{x.l}</a></td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>选小火箭机场要看的 5 点</h2>
+      <p class="fj-why">手机用户和电脑用户关心的点不太一样：手机上更费流量，设备数和订阅安全也更容易出问题。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">看什么</th><th scope="col">说明</th><th scope="col">延伸阅读</th></tr></thead>
+        <tbody>{checks.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td>{x.href ? <a href={x.href}>{x.l}</a> : '—'}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>小火箭导入机场订阅：4 步完成</h2>
+      <p class="fj-why">没有海外 Apple ID 的话，先看 <a href="/guide/free-us-apple-id-register-complete-tutorial/">美区 Apple ID 注册教程</a>。</p>
+      <ol class="fj-list">{steps.map((s) => <li><strong>{s.name}</strong>：{s.text}</li>)}</ol>
+    </section>
+
+    <section class="fj-section">
+      <h2>小火箭常见问题处理</h2>
+      <p class="fj-why">连不上不一定是机场坏了，先按下表排查，再联系机场工单。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">现象</th><th scope="col">怎么处理</th><th scope="col">详细教程</th></tr></thead>
+        <tbody>{problems.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td><a href={x.href}>{x.l}</a></td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>更多可以用小火箭的机场</h2>
+      <p class="fj-why">下表是本站推荐前 15 名机场的入门价格，都能导入小火箭。全部机场的排名见 <a href="/ranking/">机场排行榜</a>；电脑上用 Clash 的可以看 <a href="/clash-airport/">Clash 机场推荐</a>，买之前记得查 <a href="/airport-promo-codes/">机场优惠码</a>。</p>
+      <RankTable rows={top15} from={path} mode="rank" />
+    </section>
+
+    <Faq items={faq} title="小火箭机场常见问题" intro="关于小火箭和机场，读者问得最多的是用哪家、要不要钱、国内 Apple ID 能不能下载。" />
+  </main>
+</BaseLayout>

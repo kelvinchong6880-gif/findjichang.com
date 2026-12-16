@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import PickCard from '../../components/fj/PickCard.astro';
+import Logo from '../../components/fj/Logo.astro';
+import Go from '../../components/fj/Go.astro';
+import Promo from '../../components/fj/Promo.astro';
+import Faq from '../../components/fj/Faq.astro';
+import { rows, monthLabel, UPDATED, UPDATED_LABEL, UPDATED_MONTH } from '../../data/plans';
+import { itemListSchema, articleSchema } from '../../lib/structured-data';
+
+const path = '/airport-promo-codes/';
+// 有优惠码的机场，按本站综合排名
+const promoRows = rows.filter((r) => r.plan.promo);
+const withRule = promoRows.filter((r) => r.plan.note && /优惠码|新用户|续费|老用户|不参加优惠|不支持优惠码|不适用/.test(r.plan.note));
+const noPromo = rows.filter((r) => !r.plan.promo);
+const cards = promoRows.slice(0, 5);
+const pickReason = (r: (typeof rows)[number]) => `结算时填优惠码 ${r.plan.promo}；入门月付 ${monthLabel(r.plan)}。在本站推荐中排第 ${r.brand.rank} 名。`;
+
+const steps = [
+  { k: '1. 注册并登录', d: '通过官网链接注册账号，登录后进入“购买订阅”或“商店”页面。' },
+  { k: '2. 选套餐和周期', d: '先选好套餐和付款周期（月付、季付、年付），再进入结算页。' },
+  { k: '3. 填优惠码', d: '在结算页的“优惠码 / 折扣码 / 优惠券”输入框粘贴优惠码，点“验证”或“使用”。' },
+  { k: '4. 核对价格再付款', d: '确认订单金额已经变少再付款；金额没变说明优惠码不适用这个套餐。' },
+];
+const reasons = [
+  { k: '套餐不参加优惠', d: '很多机场的特价套餐（例如特价年付小包、新人体验月付）本身已经打折，不能再叠加优惠码。' },
+  { k: '只限新用户', d: '部分优惠码只能在第一次购买时使用，续费要换另一个码。' },
+  { k: '只能用一次', d: '有的优惠码每个账号只能用一次，用过就失效。' },
+  { k: '大小写或空格', d: '复制时带了空格，或者大小写不对，会提示优惠码无效。直接点表格里的“复制”按钮最稳。' },
+  { k: '已经下架', d: '机场会不定期更换优惠码。本页按整理日期更新，失效时以官网为准，也欢迎反馈。' },
+];
+const faq = [
+  { q: '机场优惠码在哪里填？', a: '登录机场官网后，选好套餐进入结算页，在“优惠码”或“优惠券”输入框填写，点验证后确认金额变少再付款。' },
+  { q: `本站收录了多少家机场的优惠码？`, a: `目前整理了 ${promoRows.length} 家机场的优惠码，全部列在上面的表格里，按本站推荐顺序排列，可以一键复制。` },
+  { q: '为什么优惠码提示无效？', a: '最常见的原因是套餐本身是特价、不参加优惠，或者优惠码只限新用户首次使用。可以换一个周期的套餐试试，或者看表格里的“使用限制”一栏。' },
+  { q: '续费还能用优惠码吗？', a: '要看机场。有的优惠码续费也能用，有的只限新用户；例如跨界云新用户用 kuajie，续费改用 kuajie80，宇宙云老用户可以用 yuzhou 或 yuzhouyun。' },
+  { q: '优惠码和年付折扣能叠加吗？', a: '一般可以叠加在普通年付套餐上，但特价年付小包多半不能再用优惠码。先选套餐、填码，看结算金额有没有变化就知道了。' },
+  { q: '有没有免费的机场优惠码？', a: '本页列出的优惠码都可以免费使用，不需要花钱购买。有人收费卖“内部折扣码”的话要小心，直接用官网公开的优惠码就行。' },
+];
+
+const title = `机场优惠码2026：${promoRows.length}家机场最新优惠码汇总（${UPDATED_MONTH}）`;
+const description = `机场优惠码（${UPDATED_MONTH}更新）：整理 ${promoRows.length} 家机场的最新优惠码，一键复制，标明只限新用户、特价套餐不参加等使用限制，并说明优惠码在哪里填、为什么提示无效。`;
+const schemas = [
+  itemListSchema(`${UPDATED_MONTH}机场优惠码`, cards.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` }))),
+  articleSchema({ title, description, path, publishedAt: new Date('2026-12-16T00:00:00+08:00'), updatedAt: new Date(`${UPDATED > '2026-12-16' ? UPDATED : '2026-12-16'}T00:00:00+08:00`) }),
+];
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <JsonLd data={schemas} />
+  <main class="fj-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场优惠码' }]} />
+    <p class="fj-updated">更新于 <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+    <h1>机场优惠码 2026：{promoRows.length} 家机场最新优惠码汇总</h1>
+    <p class="fj-lead">买机场前填一个优惠码，就能少付一些钱。本页整理了 {promoRows.length} 家机场的最新优惠码，点“复制”就能用，还标出了哪些套餐不能用、哪些只限新用户。还没决定买哪家，可以先看 <a href="/">机场推荐</a>。</p>
+    <p class="fj-note">优惠码整理于 {UPDATED_LABEL}，机场可能随时更换，以官网结算页为准。</p>
+
+    <section class="fj-section">
+      <h2>推荐机场的优惠码</h2>
+      <p class="fj-why">优惠码再划算，机场不好用也白买。这里按本站综合排名，先列出排名靠前、而且有优惠码的 5 家。</p>
+      <div class="fj-cards">{cards.map((r, i) => <PickCard brand={r.brand} num={i + 1} reason={pickReason(r)} from={path} top={i === 0} />)}</div>
+    </section>
+
+    <section class="fj-section">
+      <h2>全部机场优惠码一览</h2>
+      <p class="fj-why">下表按本站推荐顺序排列。“使用限制”一栏写着特价套餐不参加、只限新用户等规则，下单前看一眼可以少走弯路。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">排名</th><th scope="col">机场</th><th scope="col">优惠码</th><th scope="col">入门月付</th><th scope="col">使用限制</th><th scope="col">官网</th></tr></thead>
+        <tbody>{promoRows.map((r) => <tr><td><span class="fj-rank">{r.brand.rank}</span></td><td><a class="fj-brand" href={`/jichang/${r.brand.slug}/`}><Logo slug={r.brand.slug} name={r.brand.name} size={28} />{r.brand.name}</a></td><td><Promo code={r.plan.promo!} /></td><td class="fj-num">{monthLabel(r.plan)}</td><td style="min-width:220px">{withRule.includes(r) ? r.plan.note : '—'}</td><td><Go slug={r.brand.slug} from={path} placement="comparison-table" label="官网" small /></td></tr>)}</tbody>
+      </table></div>
+      {noPromo.length > 0 && <p class="fj-muted">暂未整理到优惠码的机场：{noPromo.map((r, i) => <>{i > 0 && '、'}<a href={`/jichang/${r.brand.slug}/`}>{r.brand.name}</a></>)}。</p>}
+    </section>
+
+    <section class="fj-section">
+      <h2>机场优惠码怎么用：4 步完成</h2>
+      <p class="fj-why">各家机场后台长得差不多，优惠码都是在结算页填写。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">步骤</th><th scope="col">怎么做</th></tr></thead>
+        <tbody>{steps.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>优惠码提示无效的 5 个原因</h2>
+      <p class="fj-why">填了优惠码金额没变，通常是下面几种情况之一。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">原因</th><th scope="col">说明</th></tr></thead>
+        <tbody>{reasons.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td></tr>)}</tbody>
+      </table></div>
+      <p class="fj-why">比优惠码更省钱的，是选对套餐：先月付试用，用稳了再买年付，见 <a href="/knowledge/monthly-vs-annual-plan/">月付和年付怎么选</a>。预算有限可以看 <a href="/cheap-airport/">便宜机场推荐</a>，各家价格对比见 <a href="/ranking/">机场排行榜</a>。</p>
+    </section>
+
+    <Faq items={faq} title="机场优惠码常见问题" intro="关于机场优惠码，读者问得最多的是在哪里填、为什么无效、续费能不能用。" />
+  </main>
+</BaseLayout>
