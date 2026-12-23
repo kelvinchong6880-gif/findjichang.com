@@ -1,9 +1,9 @@
 ---
-title: "Clash Verge Rev Windows 下载与配置教程（替代 Clash for Windows）"
-description: "Clash Verge Rev Windows 使用教程（2026）：从官方 GitHub 下载并核对版本，一步步完成机场订阅导入、规则模式与全局模式切换、系统代理和 TUN 模式设置，并附断网、节点超时和代理残留等常见问题的回滚方法。"
+title: "Clash Verge Rev Windows 下载、订阅导入与配置教程（替代 Clash for Windows）"
+description: "Clash Verge 订阅怎么导入？Clash Verge Rev Windows 使用教程（2026）：从官方 GitHub 下载并核对版本，一键或手动导入机场订阅链接，一步步完成规则模式与全局模式切换、系统代理和 TUN 模式设置，并附断网、节点超时和代理残留等常见问题的回滚方法。"
 createdAt: 2026-08-23T02:00:00
 publishedAt: 2026-08-24T15:45:00+08:00
-updatedAt: 2026-08-24T15:45:00+08:00
+updatedAt: 2026-12-23T12:00:00+08:00
 draft: false
 status: published
 primaryIntent: "提供最新的 Clash Verge Rev Windows 版下载与配置详细教程，帮助用户替代已停更的 CFW。"
@@ -122,7 +122,7 @@ Clash Verge Rev 是完全免费开源的项目，其唯一官方发布页在 Git
 ## 四、 核心操作：如何导入机场订阅链接？
 
 
-客户端只是一个“空壳播放器”，要让它连上网络，你需要导入我们机场提供的“订阅链接（节点播单）”。
+客户端只是一个“空壳播放器”，要让它连上网络，你需要导入我们机场提供的“订阅链接（节点播单）”。还没有机场订阅的话，可以先看 [Clash 机场推荐](/clash-airport/)，里面整理了适合 Clash Verge Rev 使用的机场。
 
 ### 方式一：一键快速导入（最推荐，防出错）
 

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import PickCard from '../../components/fj/PickCard.astro';
+import RankTable from '../../components/fj/RankTable.astro';
+import Faq from '../../components/fj/Faq.astro';
+import { rows, yuan, fmtGB, UPDATED, UPDATED_LABEL, UPDATED_MONTH } from '../../data/plans';
+import { reasons } from '../../data/picks';
+import { itemListSchema, articleSchema } from '../../lib/structured-data';
+
+const path = '/chatgpt-airport/';
+type R = (typeof rows)[number];
+const cards = rows.slice(0, 5);
+const top20 = rows.slice(0, 20);
+// 只用 AI 的人流量很少，年付小包最省钱
+const yearSmall = top20.filter((r) => r.plan.year).sort((a, b) => a.plan.year!.price - b.plan.year!.price || a.brand.rank - b.brand.rank).slice(0, 6);
+const pickReason = (r: R) => reasons[r.brand.slug] ?? `月付 ${r.plan.month ? `${yuan(r.plan.month.price)} / ${fmtGB(r.plan.month.gb)}` : '以官网为准'}；在本站推荐中排第 ${r.brand.rank} 名。`;
+
+const regions = [
+  { k: '美国', d: '首选。ChatGPT、Claude、Gemini 等 AI 服务基本都支持，新功能往往也最先上线。' },
+  { k: '日本、新加坡', d: '延迟比美国低，大多数 AI 服务可以用，适合日常聊天和写作。' },
+  { k: '台湾', d: '多数 AI 服务可以用，可以当备用。' },
+  { k: '香港', d: '不建议。OpenAI 官方支持的地区不包括中国香港，用香港节点常见“地区不支持”的提示。' },
+];
+const checks = [
+  { k: '有没有美国、日本等节点', d: '买之前在官网的节点列表或使用文档里确认有这些地区，而且不止一两个。' },
+  { k: '节点 IP 干净不干净', d: '同一个 IP 被太多人用，容易触发验证或 1020 拦截。节点名带“原生”“家宽”的通常更好，但要自己实测。', l: 'IP 类型说明', href: '/knowledge/ip-types-explained/' },
+  { k: '别只看“AI 全解锁”', d: '“AI 解锁”多是机场自己的标注，本站没有逐项验证，买前先月付实测。', l: '解锁标注怎么看', href: '/knowledge/ai-streaming-line-claims/' },
+  { k: '流量够用就行', d: '只用 ChatGPT 聊天、写东西，每月几 GB 就够；不用为 AI 买大流量套餐。', l: '每月流量估算', href: '/knowledge/monthly-data-estimator/' },
+];
+const problems = [
+  { k: 'Access denied / 1020', d: '当前节点 IP 被拦截，换同地区的其他节点，或换美国、日本节点。', l: '1020 报错处理', href: '/guide/chatgpt-access-denied-1020-error-tutorial/' },
+  { k: '提示地区不支持', d: '用的是香港等不支持地区的节点，换成美国、日本、新加坡节点。', l: 'ChatGPT 常见报错', href: '/knowledge/chatgpt-error-codes/' },
+  { k: 'Google 能开，ChatGPT 打不开', d: '多半是分流规则把 OpenAI 域名分到了直连或不支持的节点，切到全局模式试一下就能判断。', l: 'Google 能用但 AI 不能用', href: '/knowledge/google-works-ai-fails/' },
+  { k: '用着用着断开', d: '节点不稳定或在频繁切换，固定一个节点，不要用自动选择。', l: 'AI 与流媒体排障', href: '/guide/node-troubleshooting-ai-streaming-tutorial/' },
+];
+const faq = [
+  { q: '用 ChatGPT 买哪个机场好？', a: `本站推荐顺序里排前面的${cards.map((r) => r.brand.name).join('、')}在本站综合排名中靠前。AI 能不能用受节点地区和 IP 影响很大，建议先月付一个月，确认有美国、日本等节点，用自己的账号实际测几天。` },
+  { q: '用 ChatGPT 要选哪个地区的节点？', a: '优先选美国节点，其次是日本、新加坡、台湾。不要用香港节点，OpenAI 官方支持的地区不包括中国香港。' },
+  { q: '只用 ChatGPT，一个月要多少流量？', a: '文字聊天非常省流量，每天用也就几十 MB 到几百 MB，每月几 GB 足够。买年付小包就够用了。' },
+  { q: '最便宜的 ChatGPT 机场多少钱？', a: `本站推荐前 20 名里，年付最便宜的是${yearSmall[0].brand.name}：${yuan(yearSmall[0].plan.year!.price)}/年（每月 ${fmtGB(yearSmall[0].plan.year!.gb)}），对只用 AI 的人绰绰有余。` },
+  { q: '机场写着“AI 全解锁”就一定能用吗？', a: '不一定。这类标注是机场自己写的，节点 IP 随时可能被拦截。买前先月付实测，用着有问题就在后台换节点或联系工单。' },
+  { q: 'Claude、Gemini 也能用这些机场吗？', a: '可以，选节点的思路一样：优先美国，其次日本、新加坡。不同 AI 服务支持的地区略有不同，遇到地区提示就换一个地区试试。' },
+];
+
+const title = `ChatGPT机场推荐2026：适合用ChatGPT、Claude等AI工具的机场（${UPDATED_MONTH}）`;
+const description = `ChatGPT 机场推荐（${UPDATED_MONTH}更新）：整理适合用 ChatGPT、Claude、Gemini 的机场，说明 AI 该选哪个地区的节点、只用 AI 每月要多少流量，附 1020、地区不支持等常见报错的处理方法。`;
+const schemas = [
+  itemListSchema(`${UPDATED_MONTH} ChatGPT 机场推荐`, cards.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` }))),
+  articleSchema({ title, description, path, publishedAt: new Date('2026-12-23T00:00:00+08:00'), updatedAt: new Date(`${UPDATED > '2026-12-23' ? UPDATED : '2026-12-23'}T00:00:00+08:00`) }),
+];
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <JsonLd data={schemas} />
+  <main class="fj-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: 'ChatGPT 机场推荐' }]} />
+    <p class="fj-updated">更新于 <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+    <h1>ChatGPT 机场推荐 2026：用 AI 工具该怎么选机场</h1>
+    <p class="fj-lead">在国内用 ChatGPT、Claude、Gemini，关键不在速度，而在节点的地区和 IP。这一页先给出适合用 AI 的机场，再讲该选哪个地区的节点、要多少流量，以及常见报错怎么处理。想看更全面的对比，可以先看 <a href="/">机场推荐</a>。</p>
+    <p class="fj-note">价格整理于 {UPDATED_LABEL}，以官网结算页为准。“AI 解锁”多为机场自己的标注，本站未逐项验证，购买前请先月付实测。</p>
+
+    <section class="fj-section">
+      <h2>适合用 ChatGPT 的机场推荐</h2>
+      <p class="fj-why">下面 5 家按本站综合排名列出，套餐清楚、价格合理。AI 能不能用主要看节点地区和 IP，而 IP 随时可能变化，所以建议先月付一个月，确认有美国、日本等节点并实际测过再续费。</p>
+      <div class="fj-cards">{cards.map((r, i) => <PickCard brand={r.brand} num={i + 1} reason={pickReason(r)} from={path} top={i === 0} />)}</div>
+    </section>
+
+    <section class="fj-section">
+      <h2>用 AI 该选哪个地区的节点</h2>
+      <p class="fj-why">AI 服务按地区限制访问，选对地区比选快节点更重要。更详细的说明见 <a href="/recommend/firefly-streaming-ai/">流媒体与 AI 使用指南</a>。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">节点地区</th><th scope="col">适不适合</th></tr></thead>
+        <tbody>{regions.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>选 ChatGPT 机场要看的 4 点</h2>
+      <p class="fj-why">用 AI 和看视频的需求不一样：不需要大流量，但很看重节点地区和 IP 质量。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">看什么</th><th scope="col">说明</th><th scope="col">延伸阅读</th></tr></thead>
+        <tbody>{checks.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td>{x.href ? <a href={x.href}>{x.l}</a> : '—'}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>只用 AI？年付小包最省钱</h2>
+      <p class="fj-why">只用 ChatGPT 聊天、写作，每月几 GB 就够，年付小包折合每月不到 ¥10。下表是本站推荐前 20 名里年付最便宜的 6 家，按年付价格从低到高排列。</p>
+      <RankTable rows={yearSmall} from={path} mode="year" />
+    </section>
+
+    <section class="fj-section">
+      <h2>ChatGPT 常见报错处理</h2>
+      <p class="fj-why">打不开 ChatGPT，大多是节点或分流规则的问题，不一定是机场坏了。先按下表排查。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">现象</th><th scope="col">怎么处理</th><th scope="col">详细教程</th></tr></thead>
+        <tbody>{problems.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td><a href={x.href}>{x.l}</a></td></tr>)}</tbody>
+      </table></div>
+      <p class="fj-why">想先低成本试一家，可以看 <a href="/free-trial-airport/">免费试用机场</a>；各家完整排名见 <a href="/ranking/">机场排行榜</a>，买之前记得查 <a href="/airport-promo-codes/">机场优惠码</a>。</p>
+    </section>
+
+    <Faq items={faq} title="ChatGPT 机场常见问题" intro="关于用机场访问 ChatGPT，读者问得最多的是选哪家、选哪个地区、要多少流量。" />
+  </main>
+</BaseLayout>

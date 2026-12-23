@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import PickCard from '../../components/fj/PickCard.astro';
+import Logo from '../../components/fj/Logo.astro';
+import Go from '../../components/fj/Go.astro';
+import Faq from '../../components/fj/Faq.astro';
+import { rows, yuan, fmtGB, UPDATED, UPDATED_LABEL, UPDATED_MONTH, type Plan } from '../../data/plans';
+import { itemListSchema, articleSchema } from '../../lib/structured-data';
+
+const path = '/free-trial-airport/';
+type R = (typeof rows)[number];
+// 套餐名里带“试用 / 体验”的低价试用套餐
+const isTrial = (p?: Plan) => !!p && /试用|体验/.test(p.name);
+const trialRows = rows.flatMap((r) => (['month', 'once'] as const).filter((k) => isTrial(r.plan[k])).map((k) => ({ r, k, p: r.plan[k]! })))
+  .sort((a, b) => a.p.price - b.p.price || a.r.brand.rank - b.r.brand.rank);
+// 前 20 名里月付最便宜的 6 家，适合当“付费试用一个月”
+const top20 = rows.slice(0, 20);
+const cheapMonth = top20.filter((r) => r.plan.month).sort((a, b) => a.plan.month!.price - b.plan.month!.price || a.brand.rank - b.brand.rank).slice(0, 6);
+// 小额不限时流量包（¥50 以内），买来试节点
+const smallOnce = rows.filter((r) => r.plan.once && r.plan.once.price <= 50).sort((a, b) => a.plan.once!.price - b.plan.once!.price);
+const cards = cheapMonth.slice(0, 5);
+const pickReason = (r: R) => `月付 ${yuan(r.plan.month!.price)} / ${fmtGB(r.plan.month!.gb)}，花一个月的钱就能把节点、速度和晚高峰都试一遍。在本站推荐中排第 ${r.brand.rank} 名。`;
+const kindLabel = { month: '月付', once: '不限时' } as const;
+
+const ways = [
+  { k: '体验 / 试用套餐', d: '有的机场专门给新用户准备了低价体验套餐，价格比常规月付更低，但多半只能买一次、不能续费。' },
+  { k: '月付一个月', d: '最稳妥的“试用”方式：只买一个月，晚上 8–11 点实际用几天，不满意下个月换一家。' },
+  { k: '小额不限时流量包', d: '花几十块买一个小流量包，不按月清零，试完节点剩下的流量还能留着当备用。' },
+];
+const checks = [
+  { k: '晚高峰速度', d: '白天快不代表晚上快，试用期间一定要在晚上 8–11 点刷几次视频。', l: '晚高峰怎么测', href: '/knowledge/peak-hour-testing/' },
+  { k: '常用地区节点', d: '用 ChatGPT 看美国、日本节点，追剧看有没有解锁 Netflix。', l: 'ChatGPT 机场推荐', href: '/chatgpt-airport/' },
+  { k: '客户端能不能导入', d: '试用时把订阅导进自己常用的客户端，确认格式没问题。', l: 'Clash 机场推荐', href: '/clash-airport/' },
+  { k: '工单和退款规则', d: '发一个工单看多久回复，并在官网找到退款规则，有的机场明确不退款。', l: '跑路风险自查清单', href: '/knowledge/shutdown-risk-checklist/' },
+];
+const faq = [
+  { q: '有没有完全免费试用的机场？', a: '本站整理的机场套餐里，没有找到长期公开、注册就送的免费试用。网上的“免费机场”“免费节点”大多不稳定，还可能泄露隐私；与其找免费的，不如花几块钱买一个体验套餐或小流量包。' },
+  { q: '最便宜多少钱能试一个机场？', a: trialRows.length ? `本站收录的体验 / 试用套餐里，最便宜的是${trialRows[0].r.brand.name}「${trialRows[0].p.name}」${yuan(trialRows[0].p.price)} / ${fmtGB(trialRows[0].p.gb)}。` : '可以先买一个月的月付套餐试用，详见上面的表格。' },
+  { q: '体验套餐可以续费吗？', a: '多数不行。体验套餐一般只限新用户买一次，到期后要改买常规套餐，例如极速cloud 的 ¥15 体验套餐不能续费，常规月付是 ¥30。' },
+  { q: '免费节点能用吗？', a: '能连上，但速度、稳定性都没有保证，运营方也可能记录你的上网数据。偶尔看一眼可以，日常使用不建议。' },
+  { q: '试用后觉得好，怎么买最划算？', a: '先续一个月的月付确认稳定，再考虑年付；结算前记得填优惠码，见本站的机场优惠码汇总。' },
+];
+
+const title = `免费试用机场推荐2026：低价体验套餐与试用方法（${UPDATED_MONTH}）`;
+const description = `免费试用机场（${UPDATED_MONTH}更新）：整理机场的体验套餐、低价月付和小额不限时流量包，最低 ${trialRows.length ? yuan(trialRows[0].p.price) : '几元'} 就能试用，附试用时要测的 4 件事和免费节点的风险。`;
+const schemas = [
+  itemListSchema(`${UPDATED_MONTH}适合试用的机场`, cards.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` }))),
+  articleSchema({ title, description, path, publishedAt: new Date('2026-12-23T00:00:00+08:00'), updatedAt: new Date(`${UPDATED > '2026-12-23' ? UPDATED : '2026-12-23'}T00:00:00+08:00`) }),
+];
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <JsonLd data={schemas} />
+  <main class="fj-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '免费试用机场' }]} />
+    <p class="fj-updated">更新于 <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+    <h1>免费试用机场 2026：花最少的钱先试再买</h1>
+    <p class="fj-lead">第一次买机场，最怕花了钱却不好用。本站整理的机场里没有找到长期公开的免费试用，但有不少几块钱就能试的体验套餐、低价月付和小流量包。这一页把它们整理在一起，并告诉你试用时该测什么。想直接看综合推荐，可以先看 <a href="/">机场推荐</a>。</p>
+    <p class="fj-note">价格整理于 {UPDATED_LABEL}，以官网结算页为准。</p>
+
+    <section class="fj-section">
+      <h2>3 种低成本试用方式</h2>
+      <p class="fj-why">没有免费试用，不代表要冒险。下面三种方式花钱都很少，按自己的情况选一种就行。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">方式</th><th scope="col">说明</th></tr></thead>
+        <tbody>{ways.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    {trialRows.length > 0 && (
+      <section class="fj-section">
+        <h2>机场体验 / 试用套餐</h2>
+        <p class="fj-why">下表是套餐名里明确写着“试用”或“体验”的低价套餐，按价格从低到高排列。这类套餐通常限新用户、不能续费，用来测节点刚好。</p>
+        <div class="fj-table-wrap"><table class="fj-table">
+          <thead><tr><th scope="col">机场</th><th scope="col">套餐</th><th scope="col">类型</th><th scope="col">价格</th><th scope="col">流量</th><th scope="col">官网</th></tr></thead>
+          <tbody>{trialRows.map((x) => <tr><td><a class="fj-brand" href={`/jichang/${x.r.brand.slug}/`}><Logo slug={x.r.brand.slug} name={x.r.brand.name} size={28} />{x.r.brand.name}</a></td><td>{x.p.name}</td><td>{kindLabel[x.k]}</td><td class="fj-num fj-price">{yuan(x.p.price)}</td><td>{fmtGB(x.p.gb)}</td><td><Go slug={x.r.brand.slug} from={path} placement="comparison-table" label="官网" small /></td></tr>)}</tbody>
+        </table></div>
+      </section>
+    )}
+
+    <section class="fj-section">
+      <h2>适合先买一个月试用的机场</h2>
+      <p class="fj-why">体验套餐选择不多，更常见的做法是买一个月的月付。这里从本站推荐前 20 名里，挑出月付最便宜的 5 家：价格低，而且排名靠前，试用后满意可以直接续费。</p>
+      <div class="fj-cards">{cards.map((r, i) => <PickCard brand={r.brand} num={i + 1} reason={pickReason(r)} from={path} top={i === 0} />)}</div>
+    </section>
+
+    {smallOnce.length > 0 && (
+      <section class="fj-section">
+        <h2>¥50 以内的小额流量包</h2>
+        <p class="fj-why">不想按月付费的话，可以买一个小额不限时流量包来试，流量不按月清零，试完剩下的还能当备用。更多流量包对比见 <a href="/pay-as-you-go-airport/">按量计费机场推荐</a>。</p>
+        <div class="fj-table-wrap"><table class="fj-table">
+          <thead><tr><th scope="col">机场</th><th scope="col">套餐</th><th scope="col">价格</th><th scope="col">流量</th></tr></thead>
+          <tbody>{smallOnce.map((r) => <tr><td><a href={`/jichang/${r.brand.slug}/`}>{r.brand.name}</a></td><td>{r.plan.once!.name}</td><td class="fj-num">{yuan(r.plan.once!.price)}</td><td>{fmtGB(r.plan.once!.gb)}</td></tr>)}</tbody>
+        </table></div>
+      </section>
+    )}
+
+    <section class="fj-section">
+      <h2>试用期间要测的 4 件事</h2>
+      <p class="fj-why">试用的意义在于验证，不是随便用用。下面 4 件事测完，基本就能判断这家机场适不适合你。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">测什么</th><th scope="col">怎么测</th><th scope="col">延伸阅读</th></tr></thead>
+        <tbody>{checks.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td><a href={x.href}>{x.l}</a></td></tr>)}</tbody>
+      </table></div>
+      <p class="fj-why">网上的免费节点风险更大，见 <a href="/knowledge/free-node-risks/">免费节点有哪些风险</a>。试完决定购买的话，结算前别忘了查 <a href="/airport-promo-codes/">机场优惠码</a>；预算有限可以看 <a href="/cheap-airport/">便宜机场推荐</a>，各家完整排名见 <a href="/ranking/">机场排行榜</a>。</p>
+    </section>
+
+    <Faq items={faq} title="免费试用机场常见问题" intro="关于试用机场，读者最关心的是有没有免费的、最低多少钱、体验套餐能不能续费。" />
+  </main>
+</BaseLayout>

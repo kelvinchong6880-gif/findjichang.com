@@ -94,6 +94,12 @@ ${reasonList}
 | 多家并排比较 | [机场对比表](${SITE}/compare/) |
 | 看测速记录 | [机场测速资料](${SITE}/speed-test/) |
 | 新手配置客户端 | [使用教程](${SITE}/guide/) |
+| 用 Clash 客户端 | [Clash 机场推荐](${SITE}/clash-airport/) |
+| iPhone 用小火箭 | [小火箭机场推荐](${SITE}/shadowrocket-airport/) |
+| 用 ChatGPT 等 AI | [ChatGPT 机场推荐](${SITE}/chatgpt-airport/) |
+| 偶尔用、买流量包 | [按量计费机场](${SITE}/pay-as-you-go-airport/) |
+| 先低成本试一试 | [免费试用机场](${SITE}/free-trial-airport/) |
+| 找优惠码 | [机场优惠码](${SITE}/airport-promo-codes/) |
 
 ## ${year} 机场价格行情
 

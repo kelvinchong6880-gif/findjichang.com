@@ -1,9 +1,9 @@
-# 2026 机场推荐｜38 家机场排行榜与价格对比（11月更新）
+# 2026 机场推荐｜38 家机场排行榜与价格对比（12月更新）
 
 > 本仓库是 [找机场（findjichang.com）](https://www.findjichang.com/) 的网站源码，首页是「机场推荐」榜单精简版，随官网数据同步更新。
 > 完整榜单、每家机场的测评、测速资料与新手教程请看：**[机场推荐 · 2026](https://www.findjichang.com/)**
 
-收录 **38 家**机场，按本站推荐顺序排名，综合考虑套餐价格、流量、节点数量和资料完整度。价格整理于 2026-11-29，以各机场官网实时价格为准。
+收录 **38 家**机场，按本站推荐顺序排名，综合考虑套餐价格、流量、节点数量和资料完整度。价格整理于 2026-12-04，以各机场官网实时价格为准。
 
 ## 2026 机场推荐 TOP 12
 
@@ -28,7 +28,7 @@
 
 ## 前五名推荐理由
 
-1. **[SOGO云](https://www.findjichang.com/jichang/sogo-yun/)**：月付基础版 ¥25 / 150GB，年付小包 ¥98（每月 60GB，折合约 ¥8.2/月），新手最容易入手；月付从 150GB 到 1.1TB 共 4 档，流量不够可以直接升级，结算时可用优惠码 sogo10000。
+1. **[SOGO云](https://www.findjichang.com/jichang/sogo-yun/)**：月付基础版 ¥25 / 150GB，年付小包 ¥98（每月 60GB，折合约 ¥8.2/月），新手最容易入手；月付从 150GB 到 1.1TB 共 4 档，流量不够可以直接升级；12 月新增 ¥78 / 150GB 的 IEPL 顶级专线版，适合看重晚高峰稳定的人，结算时可用优惠码 sogo10000。
 2. **[飞猫云](https://www.findjichang.com/jichang/feimao-yun/)**：学生版 ¥84/年（每月 50GB）适合轻度用户，月付星耀版 ¥25 / 150GB 适合日常刷视频；本站记录到 71 个节点，地区覆盖最广，还有 1000GB 不限时套餐。
 3. **[暮光](https://www.findjichang.com/jichang/muguang/)**：月付基础版 ¥20 / 120GB，入门门槛比多数前十名低；年付轻量版 ¥109 每月 70GB，是前十名年付小包里每月流量给得较多的一家。
 4. **[微风](https://www.findjichang.com/jichang/weifeng/)**：月付「乘风」¥25 每月 200GB，是前十名里月付流量给得最多的入门套餐；年付「清风」¥99（每月 60GB），另有 ¥100 / 100GB 不限时流量包当备用。本站记录到 62 个节点。
@@ -49,6 +49,12 @@
 | 多家并排比较 | [机场对比表](https://www.findjichang.com/compare/) |
 | 看测速记录 | [机场测速资料](https://www.findjichang.com/speed-test/) |
 | 新手配置客户端 | [使用教程](https://www.findjichang.com/guide/) |
+| 用 Clash 客户端 | [Clash 机场推荐](https://www.findjichang.com/clash-airport/) |
+| iPhone 用小火箭 | [小火箭机场推荐](https://www.findjichang.com/shadowrocket-airport/) |
+| 用 ChatGPT 等 AI | [ChatGPT 机场推荐](https://www.findjichang.com/chatgpt-airport/) |
+| 偶尔用、买流量包 | [按量计费机场](https://www.findjichang.com/pay-as-you-go-airport/) |
+| 先低成本试一试 | [免费试用机场](https://www.findjichang.com/free-trial-airport/) |
+| 找优惠码 | [机场优惠码](https://www.findjichang.com/airport-promo-codes/) |
 
 ## 2026 机场价格行情
 
@@ -82,4 +88,4 @@
 
 ---
 
-最后更新：2026-11-29　·　完整版：**[findjichang.com](https://www.findjichang.com/)**
+最后更新：2026-12-04　·　完整版：**[findjichang.com](https://www.findjichang.com/)**
