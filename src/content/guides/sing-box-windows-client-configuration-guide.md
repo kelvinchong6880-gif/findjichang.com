@@ -3,7 +3,7 @@ title: "新一代翻墙神器：Sing-box Windows 客户端新手配置与节点�
 description: "全面解析 2026 年新一代科学上网神器 Sing-box。本文提供详细的 Sing-box Windows 客户端 (GUI.for.SingBox/Hiddify) 下载、安装及节点订阅导入保姆级教程。深入讲解分流规则配置、TUN 虚拟网卡开启及常见报错解决，助您轻松驾驭全协议网络代理。"
 createdAt: 2026-08-23T04:00:00
 publishedAt: 2026-08-24T15:45:00+08:00
-updatedAt: 2026-08-24T15:45:00+08:00
+updatedAt: 2026-12-30T12:00:00+08:00
 draft: false
 status: published
 primaryIntent: "提供详细的 Sing-box GUI for Windows 下载、安装及配置图文教程。"
@@ -120,6 +120,8 @@ GUI 只是一个外壳，第一次启动我们需要让它下载真正的“发�
 ---
 
 ## 四、 核心实操：导入机场订阅与节点连通
+
+> 还没有机场订阅？可以先看 [sing-box 机场推荐](/sing-box-airport/)，里面整理了适合 sing-box、Hiddify 使用的机场；想看全部机场的综合对比，见 [机场推荐](/)。
 
 
 环境配置好后，我们需要将机场服务商提供的“节点订阅”导入到软件中。

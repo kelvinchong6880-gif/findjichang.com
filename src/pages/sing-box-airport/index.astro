@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import RankTable from '../../components/fj/RankTable.astro';
+import PickCard from '../../components/fj/PickCard.astro';
+import Faq from '../../components/fj/Faq.astro';
+import { rows, yuan, fmtGB, UPDATED, UPDATED_LABEL, UPDATED_MONTH } from '../../data/plans';
+import { reasons } from '../../data/picks';
+import { itemListSchema, articleSchema, howToSchema } from '../../lib/structured-data';
+
+const path = '/sing-box-airport/';
+type R = (typeof rows)[number];
+const cards = rows.slice(0, 5);
+const top15 = rows.slice(0, 15);
+const cheapMonth = top15.filter((r) => r.plan.month).sort((a, b) => a.plan.month!.price - b.plan.month!.price || a.brand.rank - b.brand.rank)[0];
+const pickReason = (r: R) => reasons[r.brand.slug] ?? `月付 ${r.plan.month ? `${yuan(r.plan.month.price)} / ${fmtGB(r.plan.month.gb)}` : '以官网为准'}；在本站推荐中排第 ${r.brand.rank} 名。`;
+
+const clients = [
+  { os: 'Android', app: 'sing-box for Android（SFA）', note: '官方客户端，耗电低，导入 sing-box 订阅即可。', l: 'Sing-box 安卓教程', href: '/guide/sing-box-android-client-tutorial-guide/' },
+  { os: 'Windows', app: 'GUI.for.SingBox、Hiddify', note: 'Hiddify 可以直接导入常见的机场订阅，不用先转换格式。', l: 'Sing-box Windows 教程', href: '/guide/sing-box-windows-client-configuration-guide/' },
+  { os: 'Windows', app: 'NekoBox（Nekoray）', note: '支持 sing-box 内核，适合习惯 v2rayN 一类界面的人。', l: 'NekoBox 教程', href: '/guide/nekoray-windows-tutorial/' },
+  { os: '电脑全局代理', app: 'TUN 模式', note: '游戏、命令行等不走系统代理的软件，开 TUN 模式接管。', l: 'TUN 模式教程', href: '/guide/tun-mode-clash-sing-box-tutorial/' },
+];
+const checks = [
+  { k: '有没有 sing-box 订阅', d: '部分机场后台的“一键订阅”里有 sing-box 选项，会直接给出 JSON 配置；没有的话，用 Hiddify 导入通用订阅，或者先转换格式。', l: '订阅转换教程', href: '/guide/subconverter-node-conversion-tutorial/' },
+  { k: '新协议节点', d: 'sing-box 对 Hysteria2、TUIC、VLESS Reality 等新协议支持很好，机场有这类节点时用 sing-box 很合适。', l: '新协议说明', href: '/knowledge/hysteria2-tuic-reality/' },
+  { k: '分流规则', d: 'sing-box 的规则写在 JSON 配置里，机场给的 sing-box 订阅一般已经带好分流规则，不用自己写。', l: 'Clash 分流设置', href: '/guide/domestic-website-slow-clash-routing-tutorial/' },
+  { k: '晚高峰表现', d: '客户端只决定能不能连上，速度主要看机场线路；买前先月付，晚上 8–11 点实际用几天。', l: '晚高峰怎么测', href: '/knowledge/peak-hour-testing/' },
+];
+const steps = [
+  { name: '在机场后台复制订阅链接', text: '登录机场官网，在“一键订阅”里优先选 sing-box；没有这个选项就复制通用订阅链接。订阅链接等于账号密码，不要发给别人。' },
+  { name: '在客户端添加订阅', text: 'SFA 在“配置 → 新建配置”里选择远程并粘贴链接；Hiddify 点“+”后选择从剪贴板添加。' },
+  { name: '更新订阅并选择节点', text: '导入后手动更新一次，等节点列表出来，选一个延迟低的节点。' },
+  { name: '启动代理', text: '手机上点启动并允许添加 VPN 配置；电脑上打开系统代理，需要时再开 TUN 模式。' },
+];
+const faq = [
+  { q: 'sing-box 用哪家机场好？', a: `本站推荐顺序里排前面的${cards.map((r) => r.brand.name).join('、')}都提供订阅链接，可以在 sing-box 系客户端里使用。机场有没有专门的 sing-box 订阅，以官网文档为准，没有的话用 Hiddify 导入通用订阅也可以。` },
+  { q: 'sing-box 和 Clash 选哪个？', a: '只想稳定好用、资料多，选 Clash Verge Rev；想要更省电（尤其是安卓），或者机场有很多 Hysteria2、TUIC 节点，选 sing-box。同一个机场订阅两边都能用。' },
+  { q: '机场没有 sing-box 订阅怎么办？', a: '可以用 Hiddify、NekoBox 这类客户端直接导入通用订阅，或者用订阅转换工具把订阅转成 sing-box 格式。' },
+  { q: 'Hiddify 是 sing-box 吗？', a: 'Hiddify 是基于 sing-box 内核做的客户端，界面更简单，能直接导入常见的机场订阅，适合不想折腾 JSON 配置的新手。' },
+  { q: '最便宜的 sing-box 机场多少钱？', a: `本站推荐前 15 名里，月付最便宜的是${cheapMonth.brand.name}：${yuan(cheapMonth.plan.month!.price)}/月 ${fmtGB(cheapMonth.plan.month!.gb)}。预算更低可以看便宜机场推荐。` },
+];
+
+const title = `sing-box机场推荐2026：适合sing-box、Hiddify订阅的机场（${UPDATED_MONTH}）`;
+const description = `sing-box 机场推荐（${UPDATED_MONTH}更新）：整理适合 sing-box for Android（SFA）、Hiddify、NekoBox 使用的机场，附各系统 sing-box 客户端对照、导入订阅 4 步、选机场要看的 4 点，以及没有 sing-box 订阅时怎么办。`;
+const schemas = [
+  itemListSchema(`${UPDATED_MONTH} sing-box 机场推荐`, cards.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` }))),
+  articleSchema({ title, description, path, publishedAt: new Date('2026-12-30T00:00:00+08:00'), updatedAt: new Date(`${UPDATED > '2026-12-30' ? UPDATED : '2026-12-30'}T00:00:00+08:00`) }),
+  howToSchema('sing-box 导入机场订阅', '在 sing-box、Hiddify 等客户端导入机场订阅的步骤', steps),
+];
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <JsonLd data={schemas} />
+  <main class="fj-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: 'sing-box 机场推荐' }]} />
+    <p class="fj-updated">更新于 <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+    <h1>sing-box 机场推荐 2026：sing-box、Hiddify 用户怎么选机场</h1>
+    <p class="fj-lead">sing-box 是近两年流行起来的新一代代理内核，耗电低、对新协议支持好，Hiddify、NekoBox 等客户端也是基于它做的。和 Clash 一样，它本身不带节点，要配合机场订阅使用。这一页给出适合 sing-box 的机场、各系统客户端对照和导入方法。用 Clash 的读者可以看 <a href="/clash-airport/">Clash 机场推荐</a>；想看全部机场的综合对比，见 <a href="/">机场推荐</a>。</p>
+    <p class="fj-note">价格整理于 {UPDATED_LABEL}，以官网结算页为准。推荐顺序沿用本站综合排名。</p>
+
+    <section class="fj-section">
+      <h2>适合 sing-box 的机场推荐</h2>
+      <p class="fj-why">下面 5 家都提供订阅链接，可以在 sing-box 系客户端里使用。顺序沿用本站综合排名；有没有专门的 sing-box 订阅，以各家官网文档为准。</p>
+      <div class="fj-cards">{cards.map((r, i) => <PickCard brand={r.brand} num={i + 1} reason={pickReason(r)} from={path} top={i === 0} />)}</div>
+    </section>
+
+    <section class="fj-section">
+      <h2>各系统用哪个 sing-box 客户端</h2>
+      <p class="fj-why">sing-box 有官方客户端，也有不少基于它做的第三方客户端。新手在电脑上用 Hiddify 最省事，可以直接导入常见的机场订阅。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">系统</th><th scope="col">客户端</th><th scope="col">说明</th><th scope="col">教程</th></tr></thead>
+        <tbody>{clients.map((c) => <tr><td><strong>{c.os}</strong></td><td>{c.app}</td><td>{c.note}</td><td><a href={c.href}>{c.l}</a></td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>选 sing-box 机场要看的 4 点</h2>
+      <p class="fj-why">sing-box 用户最常遇到的问题，是机场没有现成的 sing-box 订阅。下表是买之前值得确认的地方。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">看什么</th><th scope="col">说明</th><th scope="col">延伸阅读</th></tr></thead>
+        <tbody>{checks.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td><a href={x.href}>{x.l}</a></td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>sing-box 导入机场订阅：4 步完成</h2>
+      <p class="fj-why">以 sing-box for Android（SFA）和 Hiddify 为例，其他 sing-box 客户端步骤类似。</p>
+      <ol class="fj-list">{steps.map((s) => <li><strong>{s.name}</strong>：{s.text}</li>)}</ol>
+    </section>
+
+    <section class="fj-section">
+      <h2>更多可以用 sing-box 的机场</h2>
+      <p class="fj-why">下表是本站推荐前 15 名机场的入门价格。全部机场的排名见 <a href="/ranking/">机场排行榜</a>；iPhone 用户可以看 <a href="/shadowrocket-airport/">小火箭机场推荐</a>，买之前记得查 <a href="/airport-promo-codes/">机场优惠码</a>。</p>
+      <RankTable rows={top15} from={path} mode="rank" />
+    </section>
+
+    <Faq items={faq} title="sing-box 机场常见问题" intro="关于 sing-box 和机场，读者问得最多的是用哪家、和 Clash 怎么选、没有 sing-box 订阅怎么办。" />
+  </main>
+</BaseLayout>

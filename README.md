@@ -51,6 +51,8 @@
 | 新手配置客户端 | [使用教程](https://www.findjichang.com/guide/) |
 | 用 Clash 客户端 | [Clash 机场推荐](https://www.findjichang.com/clash-airport/) |
 | iPhone 用小火箭 | [小火箭机场推荐](https://www.findjichang.com/shadowrocket-airport/) |
+| iPhone 用圈 X | [Quantumult X 机场推荐](https://www.findjichang.com/quantumult-x-airport/) |
+| 用 sing-box / Hiddify | [sing-box 机场推荐](https://www.findjichang.com/sing-box-airport/) |
 | 用 ChatGPT 等 AI | [ChatGPT 机场推荐](https://www.findjichang.com/chatgpt-airport/) |
 | 偶尔用、买流量包 | [按量计费机场](https://www.findjichang.com/pay-as-you-go-airport/) |
 | 先低成本试一试 | [免费试用机场](https://www.findjichang.com/free-trial-airport/) |

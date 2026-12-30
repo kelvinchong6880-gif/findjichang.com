@@ -3,7 +3,7 @@ title: "Mac苹果电脑翻墙怎么选？2026最新Clash Verge Mac版下载与�
 description: "2026最新 Mac 苹果电脑科学上网保姆级指南！深度解析为何首选 Clash Verge Rev，全面覆盖 M 系列/Intel 安全下载、机场订阅导入、TUN 增强模式接管、终端代理与断网排障 Q&A，带您轻松玩转 macOS 翻墙。"
 createdAt: 2026-08-23T20:00:00
 publishedAt: 2026-08-24T15:45:00+08:00
-updatedAt: 2026-08-24T15:45:00+08:00
+updatedAt: 2026-12-30T12:00:00+08:00
 draft: false
 status: published
 primaryIntent: "提供 Clash Verge Rev Mac 版的深度评测、安装指南、TUN模式配置及常见问题排障。"
@@ -95,6 +95,8 @@ Clash Verge Rev 作为新一代全能接班人，凭借强大的 Clash.Meta (Mih
 ---
 
 ## 三、 核心配置第一步：获取并导入机场订阅
+
+> 还没有机场订阅？可以先看 [Clash 机场推荐](/clash-airport/)，里面整理了适合 Clash 客户端使用的机场；想看全部机场的综合对比，见 [机场推荐](/)。
 
 
 安装完成后打开软件，初始状态下没有任何网络节点，我们需要导入翻墙机场提供的托管订阅配置。

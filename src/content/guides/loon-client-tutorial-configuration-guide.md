@@ -3,7 +3,7 @@ title: "Loon 客户端入门教程：2026苹果手机科学上网轻量化选择
 description: "想要寻找高颜值且轻量化的 iOS 代理工具？本文为您提供2026年最新 Loon 客户端新手保姆级教程。从苹果外区下载、机场节点订阅导入、策略组分流配置，到强大的 Loon 插件与 MITM 证书安装，手把手带您轻松科学上网。"
 createdAt: 2026-08-23T12:00:00
 publishedAt: 2026-08-24T15:45:00+08:00
-updatedAt: 2026-08-24T15:45:00+08:00
+updatedAt: 2026-12-30T12:00:00+08:00
 draft: false
 status: published
 primaryIntent: "提供 Loon 客户端的基础配置、机场节点订阅导入、策略组设置、插件配置及 MITM 证书安装教程。"
@@ -84,6 +84,8 @@ bingChecklist:
 ---
 
 ## 三、 核心配置第一步：导入机场节点订阅
+
+> 还没有机场订阅？可以先看 [小火箭机场推荐](/shadowrocket-airport/)，里面整理了适合 iPhone 使用的机场；想看全部机场的综合对比，见 [机场推荐](/)。
 
 
 有了工具，我们还需要“网络通道”，也就是您购买的机场服务。Loon 支持目前主流的 Shadowsocks, V2Ray (VMess/VLESS), Trojan 等协议。

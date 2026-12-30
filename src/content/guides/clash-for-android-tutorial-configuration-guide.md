@@ -3,7 +3,7 @@ title: "Clash for Android 已停更：旧版配置与安全迁移教程"
 description: "Clash for Android 原项目已经停更，新用户不建议再安装。本文说明旧版 CFA 的配置文件位置、订阅更新方法、安装包风险，以及怎样把订阅迁移到仍在维护的 Clash Meta for Android 或 v2rayNG，并在卸载前恢复手机网络设置。"
 createdAt: 2026-08-23T13:00:00
 publishedAt: 2026-08-24T15:45:00+08:00
-updatedAt: 2026-08-24T15:45:00+08:00
+updatedAt: 2026-12-30T12:00:00+08:00
 draft: false
 status: published
 primaryIntent: "提供 Clash for Android (CFA) 的安全下载、机场节点订阅导入、分流模式选择及应用绕过设置等基础配置教程。"
@@ -84,6 +84,8 @@ bingChecklist:
 ---
 
 ## 三、 核心配置第一步：获取并导入机场订阅
+
+> 还没有机场订阅？可以先看 [Clash 机场推荐](/clash-airport/)，里面整理了适合 Clash 客户端使用的机场；想看全部机场的综合对比，见 [机场推荐](/)。
 
 
 安装完成后，软件只是一个空壳引擎，我们需要为其注入“动力”——也就是您购买的机场节点订阅。

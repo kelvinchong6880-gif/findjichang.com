@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import RankTable from '../../components/fj/RankTable.astro';
+import PickCard from '../../components/fj/PickCard.astro';
+import Faq from '../../components/fj/Faq.astro';
+import { rows, yuan, fmtGB, UPDATED, UPDATED_LABEL, UPDATED_MONTH } from '../../data/plans';
+import { reasons } from '../../data/picks';
+import { itemListSchema, articleSchema, howToSchema } from '../../lib/structured-data';
+
+const path = '/quantumult-x-airport/';
+type R = (typeof rows)[number];
+const cards = rows.slice(0, 5);
+const top15 = rows.slice(0, 15);
+const cheapMonth = top15.filter((r) => r.plan.month).sort((a, b) => a.plan.month!.price - b.plan.month!.price || a.brand.rank - b.brand.rank)[0];
+const pickReason = (r: R) => reasons[r.brand.slug] ?? `月付 ${r.plan.month ? `${yuan(r.plan.month.price)} / ${fmtGB(r.plan.month.gb)}` : '以官网为准'}；在本站推荐中排第 ${r.brand.rank} 名。`;
+
+const vs = [
+  { k: '上手难度', qx: '界面和设置项较多，新手需要花点时间熟悉。', sr: '界面简单，导入订阅后基本不用再设置。' },
+  { k: '规则与重写', qx: '分流规则、重写（Rewrite）和脚本功能强，适合想自己调的人。', sr: '也支持规则和模块，但多数人用默认配置。' },
+  { k: '新协议支持', qx: '对 Hysteria2、TUIC 等新协议的支持不如小火箭全面。', sr: '协议支持较全，常见新协议基本都能用。' },
+  { k: '价格', qx: '需在海外区 App Store 付费下载，价格高于小火箭。', sr: '同样需付费下载，价格较低。' },
+];
+const checks = [
+  { k: '有没有圈 X 订阅', d: '机场后台“一键订阅”里通常有 Quantumult X 选项，点一下就能导入；没有的话可以复制通用订阅链接手动添加。' },
+  { k: '节点协议', d: '机场节点以 Hysteria2、TUIC 为主时，圈 X 可能识别不了这部分节点；节点以 VMess、Trojan、Shadowsocks 为主则基本没问题。', l: '常见协议对比', href: '/knowledge/proxy-protocols-compared/' },
+  { k: '流量是否够用', d: '手机上刷视频很费流量，每天刷的话选每月 150GB 左右的套餐。', l: '每月流量估算', href: '/knowledge/monthly-data-estimator/' },
+  { k: '订阅链接安全', d: '订阅链接等于账号密码，不要截图发群；泄露了马上在机场后台重置。', l: '订阅链接安全', href: '/knowledge/subscription-link-security/' },
+];
+const steps = [
+  { name: '准备非中国大陆的 Apple ID', text: '中国大陆 App Store 搜不到 Quantumult X，需要用美区等海外 Apple ID 登录 App Store 付费下载。' },
+  { name: '在机场后台复制订阅', text: '登录机场官网，在“一键订阅”里选 Quantumult X 自动导入；或者复制通用订阅链接。' },
+  { name: '在圈 X 里添加节点订阅', text: '手动添加时，打开圈 X 右下角设置，进入“节点 → 引用（订阅）”，点右上角添加，粘贴订阅链接并保存。' },
+  { name: '选择节点并打开开关', text: '回到首页，在策略里选一个延迟低的节点，打开右上角的总开关即可。' },
+];
+const faq = [
+  { q: 'Quantumult X 用哪家机场好？', a: `本站推荐顺序里排前面的${cards.map((r) => r.brand.name).join('、')}都提供订阅链接，可以导入圈 X 使用。第一次买建议先月付一个月，确认节点在圈 X 里都能识别再续费。` },
+  { q: 'Quantumult X 和小火箭选哪个？', a: '新手、只想导入订阅就用的，选小火箭更省心；想自己写分流规则、用重写去广告的，选 Quantumult X。两者用的是同一个机场订阅，可以随时换。' },
+  { q: 'Quantumult X 要钱吗？', a: '要。Quantumult X 需要在海外区 App Store 付费下载，价格以 App Store 为准；节点要另外向机场购买。' },
+  { q: '为什么导入订阅后少了一些节点？', a: '多半是这些节点用了圈 X 不支持的协议（例如部分 Hysteria2、TUIC 节点）。可以在机场后台看看有没有专门的 Quantumult X 订阅，或者改用小火箭。' },
+  { q: '最便宜的圈 X 机场多少钱？', a: `本站推荐前 15 名里，月付最便宜的是${cheapMonth.brand.name}：${yuan(cheapMonth.plan.month!.price)}/月 ${fmtGB(cheapMonth.plan.month!.gb)}。预算更低可以看便宜机场推荐。` },
+];
+
+const title = `Quantumult X机场推荐2026：圈X订阅导入与机场选择（${UPDATED_MONTH}）`;
+const description = `Quantumult X（圈X）机场推荐（${UPDATED_MONTH}更新）：整理适合在 iPhone、iPad 上用圈 X 的机场，对比圈 X 和小火箭的区别，附圈 X 导入机场订阅 4 步、选机场要看的 4 点和常见问题。`;
+const schemas = [
+  itemListSchema(`${UPDATED_MONTH} Quantumult X 机场推荐`, cards.map((r) => ({ name: `${r.brand.name}机场`, path: `/jichang/${r.brand.slug}/` }))),
+  articleSchema({ title, description, path, publishedAt: new Date('2026-12-30T00:00:00+08:00'), updatedAt: new Date(`${UPDATED > '2026-12-30' ? UPDATED : '2026-12-30'}T00:00:00+08:00`) }),
+  howToSchema('Quantumult X 导入机场订阅', '在 iPhone 上用 Quantumult X 导入机场订阅的步骤', steps),
+];
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <JsonLd data={schemas} />
+  <main class="fj-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '小火箭机场推荐', href: '/shadowrocket-airport/' }, { label: 'Quantumult X 机场推荐' }]} />
+    <p class="fj-updated">更新于 <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+    <h1>Quantumult X 机场推荐 2026：圈 X 用户怎么选机场</h1>
+    <p class="fj-lead">Quantumult X（圈 X）是 iPhone 上功能最强的翻墙工具之一，适合想自己调分流规则的人。它和小火箭一样不带节点，要配合机场订阅使用。这一页给出适合圈 X 的机场、圈 X 和小火箭的区别，以及导入订阅的方法。只想简单好用，可以直接看 <a href="/shadowrocket-airport/">小火箭机场推荐</a>；想看全部机场的综合对比，见 <a href="/">机场推荐</a>。</p>
+    <p class="fj-note">价格整理于 {UPDATED_LABEL}，以官网结算页为准。推荐顺序沿用本站综合排名。</p>
+
+    <section class="fj-section">
+      <h2>适合 Quantumult X 的机场推荐</h2>
+      <p class="fj-why">下面 5 家都提供订阅链接，可以导入圈 X。顺序沿用本站综合排名。圈 X 对部分新协议的支持有限，买前建议先月付，确认节点都能正常显示。</p>
+      <div class="fj-cards">{cards.map((r, i) => <PickCard brand={r.brand} num={i + 1} reason={pickReason(r)} from={path} top={i === 0} />)}</div>
+    </section>
+
+    <section class="fj-section">
+      <h2>Quantumult X 和小火箭有什么区别</h2>
+      <p class="fj-why">两个都是 iPhone 上常用的工具，同一个机场订阅都能用。区别主要在上手难度和高级功能。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">对比项</th><th scope="col">Quantumult X（圈 X）</th><th scope="col">Shadowrocket（小火箭）</th></tr></thead>
+        <tbody>{vs.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.qx}</td><td>{x.sr}</td></tr>)}</tbody>
+      </table></div>
+      <p class="fj-why">选小火箭的话，看 <a href="/shadowrocket-airport/">小火箭机场推荐</a>；Loon、Surge 的用法见 <a href="/guide/loon-client-tutorial-configuration-guide/">Loon 教程</a> 和 <a href="/guide/surge-5-basic-configuration-guide/">Surge 5 教程</a>。</p>
+    </section>
+
+    <section class="fj-section">
+      <h2>选圈 X 机场要看的 4 点</h2>
+      <p class="fj-why">圈 X 用户最容易遇到的问题，是买了机场却发现部分节点导入不了。下表是买之前值得确认的地方。</p>
+      <div class="fj-table-wrap"><table class="fj-table">
+        <thead><tr><th scope="col">看什么</th><th scope="col">说明</th><th scope="col">延伸阅读</th></tr></thead>
+        <tbody>{checks.map((x) => <tr><td><strong>{x.k}</strong></td><td>{x.d}</td><td>{x.href ? <a href={x.href}>{x.l}</a> : '—'}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <section class="fj-section">
+      <h2>Quantumult X 导入机场订阅：4 步完成</h2>
+      <p class="fj-why">更详细的配置（分流规则、重写、MITM 证书）见 <a href="/guide/quantumult-x-tutorial-configuration-guide/">Quantumult X 配置教程</a>；没有海外 Apple ID 的话，先看 <a href="/guide/free-us-apple-id-register-complete-tutorial/">美区 Apple ID 注册教程</a>。</p>
+      <ol class="fj-list">{steps.map((s) => <li><strong>{s.name}</strong>：{s.text}</li>)}</ol>
+    </section>
+
+    <section class="fj-section">
+      <h2>更多可以用圈 X 的机场</h2>
+      <p class="fj-why">下表是本站推荐前 15 名机场的入门价格，都提供订阅链接。全部机场的排名见 <a href="/ranking/">机场排行榜</a>，买之前记得查 <a href="/airport-promo-codes/">机场优惠码</a>。</p>
+      <RankTable rows={top15} from={path} mode="rank" />
+    </section>
+
+    <Faq items={faq} title="Quantumult X 机场常见问题" intro="关于圈 X 和机场，读者问得最多的是用哪家、和小火箭怎么选、为什么少了节点。" />
+  </main>
+</BaseLayout>

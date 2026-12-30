@@ -3,7 +3,7 @@ title: "OpenClash插件图文教程：八步实现全家设备无感科学上网
 description: "OpenClash 软路由图文教程（2026）：用八个步骤完成 Meta 内核安装、机场订阅导入、Fake-IP 与 DNS 防污染设置和分流规则配置，让家里的电视、游戏机和手机不装客户端也能自动科学上网。"
 createdAt: 2026-08-23T01:30:00
 publishedAt: 2026-08-24T15:45:00+08:00
-updatedAt: 2026-08-24T15:45:00+08:00
+updatedAt: 2026-12-30T12:00:00+08:00
 draft: false
 status: published
 primaryIntent: "提供在 OpenWRT 软路由上安装和配置 OpenClash 插件的分步指南。"
@@ -69,6 +69,8 @@ bingChecklist:
 ### 3. 离线提权若在线拉取失败，需手动将内核解压至 `/etc/openclash/core/` 目录，并赋予核心文件必要的可执行权限（通常使用 755，避免无必要的 777 权限）。
 
 ## 五、 步骤四：机场节点订阅批量导入与自动更新
+
+> 还没有机场订阅？可以先看 [Clash 机场推荐](/clash-airport/)，里面整理了适合 Clash 客户端使用的机场；想看全部机场的综合对比，见 [机场推荐](/)。
 
 ### 1. 获取专用链接登录您的翻墙机场后台控制台，找到一键订阅区域，复制专门为 Clash 客户端生成的标准 YAML 订阅链接。
 
